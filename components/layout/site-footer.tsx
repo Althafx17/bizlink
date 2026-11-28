@@ -6,7 +6,7 @@ import { SocialLinks } from "@/components/layout/social-links";
 
 export function SiteFooter() {
   return (
-    <footer className="relative bg-[#070B14] text-white overflow-hidden border-t border-white/15">
+    <footer className="relative bg-[#050B14] text-white overflow-hidden border-t border-[#23384E]">
       {/* Decorative Top Multi-Color Accent Gradient */}
       <div
         aria-hidden="true"

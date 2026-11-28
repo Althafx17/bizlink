@@ -161,23 +161,23 @@ export function WireframeHero() {
         <div className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-[#070B14] to-transparent" />
       </motion.div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full py-4 lg:py-6">
-        {/* DESKTOP: 2-Column Grid | MOBILE: Clean Vertical Stack */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full py-8 lg:py-6">
+        {/* DESKTOP: 2-Column Grid | MOBILE/TABLET (<1024px): Isolated Centered Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-8 items-center">
 
-          {/* Left Column: Fluid viewport-aware scaling so CTAs always sit above the fold */}
+          {/* Left Column: Centered Hero on <1024px, Compact Above-the-Fold Left Column on Desktop */}
           <motion.div
             initial={{ opacity: 1, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center text-left"
+            className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center items-center text-center lg:items-start lg:text-left"
           >
-            {/* Main Headline: Fluid clamp() sizing so 768px-1080px viewports never push CTAs below fold */}
+            {/* Main Headline */}
             <motion.h1
               initial={{ opacity: 1, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.04] font-black tracking-tight text-white uppercase"
+              className="mt-8 lg:mt-0 text-[clamp(2.35rem,7vw,3.5rem)] lg:text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.15] lg:leading-[1.06] font-black tracking-tight text-white uppercase"
             >
               All Business <br className="hidden sm:inline" />
               <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-blue-400 bg-clip-text text-transparent">
@@ -192,17 +192,17 @@ export function WireframeHero() {
               initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.22 }}
-              className="mt-4 lg:mt-5 text-sm sm:text-base lg:text-[clamp(0.95rem,1.15vw,1.1rem)] text-slate-300 font-normal leading-relaxed max-w-xl"
+              className="mt-5 text-base sm:text-xl lg:text-[clamp(0.95rem,1.15vw,1.1rem)] text-slate-300 font-normal leading-relaxed max-w-xl"
             >
               From 100% foreign-owned corporate formation &amp; licensing to 24/7 facility engineering, global industrial trading, automotive care, and creative media production in Qatar.
             </motion.p>
 
-            {/* Primary Action Buttons: Always visible above fold at 100% zoom */}
+            {/* Primary Action Buttons */}
             <motion.div
               initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="mt-5 lg:mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3"
+              className="mt-6 lg:mt-7 w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3"
             >
               <Link
                 href="/services"
@@ -236,7 +236,7 @@ export function WireframeHero() {
               initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.38 }}
-              className="mt-6 lg:mt-8 pt-4 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg"
+              className="mt-7 lg:mt-8 pt-5 border-t border-white/10 grid grid-cols-3 gap-4 w-full max-w-lg mx-auto justify-self-center justify-items-center text-center lg:mx-0"
             >
               <div className="flex flex-col items-center text-center">
                 <AnimatedCounter
@@ -274,8 +274,8 @@ export function WireframeHero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Viewport-constrained Showcase Card + Floating Logo Card */}
-          <div className="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end items-center relative w-full max-w-full">
+          {/* Right Column: Isolated cleanly on desktop (hidden on <1024px viewports) */}
+          <div className="hidden lg:flex lg:col-span-6 xl:col-span-6 justify-end items-center relative w-full max-w-full">
             <div className="relative w-full max-w-[460px] sm:max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] aspect-[10/9] max-h-[min(580px,calc(100dvh-140px))] flex items-end justify-start select-none">
 
               {/* 1. Square Curved Edged Showcase with Continuous Video Playlist and Parallax */}

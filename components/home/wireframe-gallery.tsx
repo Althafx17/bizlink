@@ -3,7 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Building2,
   Cpu,
@@ -16,6 +17,8 @@ import {
   Grid3X3,
   SlidersHorizontal,
 } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface ServiceDivisionItem {
   id: string;
@@ -125,6 +128,7 @@ export function WireframeGallery() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [maxScrollX, setMaxScrollX] = useState<number>(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   // Measure track scroll width vs window width for sticky horizontal progression
   useEffect(() => {
@@ -158,19 +162,30 @@ export function WireframeGallery() {
     };
   }, [viewMode]);
 
-  // Framer Motion Sticky Scroll Progress
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
+  useEffect(() => {
+    if (viewMode !== "scroll" || !containerRef.current || !trackRef.current) return;
 
-  const x = useTransform(scrollYProgress, [0, 1], [0, -maxScrollX]);
+    const context = gsap.context(() => {
+      gsap.to(trackRef.current, {
+        x: () => -maxScrollX,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            setScrollProgress(self.progress);
+            const index = Math.min(homeServices.length - 1, Math.max(0, Math.floor(self.progress * homeServices.length)));
+            setActiveDivisionIndex((previous) => (previous === index ? previous : index));
+          },
+        },
+      });
+    }, containerRef);
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const total = homeServices.length;
-    const index = Math.min(total - 1, Math.max(0, Math.floor(latest * total)));
-    setActiveDivisionIndex((previous) => (previous === index ? previous : index));
-  });
+    return () => context.revert();
+  }, [maxScrollX, viewMode]);
 
   // Scroll smoothly to a specific division when clicked (or via Prev/Next arrows)
   const scrollToDivision = (index: number) => {
@@ -210,7 +225,7 @@ export function WireframeGallery() {
           style={{ height: "320vh" }}
           className="relative w-full"
         >
-          <div className="sticky top-[var(--services-gallery-top)] flex min-h-[calc(100dvh-var(--services-gallery-top))] flex-col justify-start overflow-hidden pt-2 pb-4 sm:pb-5">
+          <div className="sticky top-[var(--services-gallery-top)] flex min-h-[calc(100dvh-var(--services-gallery-top))] flex-col justify-start overflow-x-clip overflow-y-visible pt-2 pb-4 sm:pb-5">
             {/* Stationary Sticky Heading + Reference Controls */}
             <div className="relative z-10 mx-auto mb-4 sm:mb-5 w-full max-w-7xl shrink-0 px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
@@ -228,8 +243,8 @@ export function WireframeGallery() {
                       Scroll
                     </span>
                     <div className="w-20 sm:w-28 h-2 rounded-full bg-white/10 overflow-hidden p-0.5 border border-white/10">
-                      <motion.div
-                        style={{ scaleX: scrollYProgress, transformOrigin: "left" }}
+                      <div
+                        style={{ transform: `scaleX(${scrollProgress})`, transformOrigin: "left" }}
                         className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
                       />
                     </div>
@@ -273,9 +288,9 @@ export function WireframeGallery() {
 
             {/* Horizontal Cards Motion Track: Synchronously Slides from 1st to Last Card */}
             <div className="w-full overflow-x-clip overflow-y-visible">
-              <motion.div
+              <div
                 ref={trackRef}
-                style={{ x, willChange: "transform" }}
+                style={{ willChange: "transform" }}
                 className="relative flex w-max transform-gpu select-none gap-4 pl-4 pr-8 sm:gap-6 sm:pl-8 sm:pr-16 lg:pl-16"
               >
                 {homeServices.map((service, idx) => {
@@ -340,7 +355,7 @@ export function WireframeGallery() {
                     </article>
                   );
                 })}
-              </motion.div>
+              </div>
             </div>
 
             {/* Interactive Division Navigation Tabs at Bottom of Sticky Frame */}

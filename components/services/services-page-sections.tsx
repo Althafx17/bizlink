@@ -234,9 +234,15 @@ export function DivisionsOverviewSection() {
             return (
               <article
                 key={division.id}
-                className={`flex flex-col justify-between rounded-2xl border bg-[#0B1528]/90 p-6 transition-colors ${theme.cardBorder}`}
+                className={`group flex flex-col justify-between overflow-hidden rounded-3xl border bg-[#0B1528]/90 transition-all hover:-translate-y-1 hover:shadow-2xl ${theme.cardBorder}`}
               >
-                <div>
+                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10">
+                  <Image src={division.imageCard} alt={division.title} fill sizes="(min-width: 1024px) 380px, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1528] via-transparent to-transparent" />
+                  <span className={`absolute left-4 top-4 rounded-full border px-3 py-1 text-[11px] font-bold backdrop-blur-md ${theme.badgeBg}`}>Division {division.number}</span>
+                </div>
+
+                <div className="p-6">
                   {/* Number & Icon */}
                   <div className="flex items-center justify-between gap-3">
                     <span
@@ -279,7 +285,7 @@ export function DivisionsOverviewSection() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                <div className="mt-6 px-6 pb-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
                   <Link
                     href={`/services/${division.id}`}
                     className={`inline-flex min-h-[44px] items-center gap-2 text-sm font-bold ${theme.accentText} hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg px-1`}
@@ -287,11 +293,11 @@ export function DivisionsOverviewSection() {
                     <span>Explore Division</span>
                     <ArrowRight size={16} aria-hidden="true" />
                   </Link>
-                  <a
-                    href={`#division-${division.id}`}
+                    <a
+                    href={`/services/${division.id}`}
                     className="inline-flex min-h-[44px] items-center text-xs font-semibold text-slate-400 hover:text-cyan-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg px-2"
                   >
-                    Quick Details ↓
+                    Open division page
                   </a>
                 </div>
               </article>
@@ -583,7 +589,7 @@ export function WhyChooseBizLinkSection() {
             return (
               <div
                 key={pillar.title}
-                className="rounded-2xl border border-white/10 bg-[#0B1528]/80 p-6 hover:border-cyan-400/35 transition-colors"
+                className="group relative overflow-hidden rounded-3xl border border-cyan-400/15 bg-gradient-to-br from-[#12344A]/80 via-[#0B1528]/90 to-[#070B14] p-6 shadow-lg transition-all hover:-translate-y-1 hover:border-cyan-400/50 hover:shadow-cyan-950/50"
               >
                 <span className="flex size-11 items-center justify-center rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-cyan-300">
                   <Icon size={20} aria-hidden="true" />
@@ -630,39 +636,33 @@ export function HowWeWorkSection() {
           </p>
         </div>
 
-        {/* Horizontal 5-Column Timeline on Desktop, Vertical Timeline on Mobile */}
-        <div className="relative">
-          {/* Desktop Horizontal Connecting Line */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:block absolute top-6 left-[10%] right-[10%] h-px bg-white/15"
-          />
+        {/* Centered alternating roadmap timeline inspired by the supplied reference */}
+        <div className="relative mx-auto max-w-5xl">
+          <div aria-hidden="true" className="absolute bottom-8 left-5 top-8 w-px bg-gradient-to-b from-cyan-400/20 via-cyan-400 to-cyan-400/20 sm:left-1/2 sm:-translate-x-1/2" />
 
-          <ol className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <ol className="relative space-y-8 sm:space-y-10">
             {workflowSteps.map((item, idx) => {
               const Icon = stepIcons[idx] ?? CheckCircle2;
+              const isLeft = idx % 2 === 0;
               return (
                 <li
                   key={item.step}
-                  className="relative flex lg:flex-col items-start gap-4 lg:gap-0 rounded-2xl border border-white/10 bg-[#0B1528]/85 p-5"
+                  className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[minmax(0,1fr)_4rem_minmax(0,1fr)] sm:gap-0"
                 >
-                  <div className="relative z-10 flex items-center gap-3 shrink-0">
-                    <span className="flex size-12 items-center justify-center rounded-xl bg-[#0E2242] border border-cyan-400/35 text-cyan-300 font-bold">
+                  <div className="relative z-10 col-start-1 row-start-1 flex justify-center sm:col-start-2 sm:row-start-1">
+                    <span className="flex size-10 items-center justify-center rounded-md border border-cyan-300/70 bg-[#0E2242] text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.2)]">
                       <Icon size={20} aria-hidden="true" />
                     </span>
                   </div>
 
-                  <div className="lg:mt-4">
-                    <span className="text-[11px] font-mono font-bold text-cyan-400">
-                      STEP {item.step}
-                    </span>
-                    <h3 className="mt-1 text-base font-bold text-white leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
+                  <article className={`col-start-2 row-start-1 rounded-2xl border border-white/10 bg-[#101A31]/90 p-5 shadow-[0_18px_40px_rgba(0,0,0,0.3)] transition-all hover:-translate-y-1 hover:border-cyan-400/55 sm:w-[min(100%,22rem)] ${isLeft ? "sm:col-start-1 sm:justify-self-end sm:text-right" : "sm:col-start-3 sm:justify-self-start sm:text-left"}`}>
+                    <div className={`flex items-center gap-3 ${isLeft ? "sm:flex-row-reverse" : ""}`}>
+                      <span className="text-[11px] font-mono font-bold tracking-widest text-cyan-400">STEP {item.step}</span>
+                      <span className="h-px flex-1 bg-white/10" />
+                    </div>
+                    <h3 className="mt-2 text-lg font-black leading-snug text-white">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.description}</p>
+                  </article>
                 </li>
               );
             })}
@@ -706,7 +706,7 @@ export function IndustriesServedSection() {
             return (
               <div
                 key={industry.id}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0B1528]/80 p-6 hover:border-cyan-400/35 transition-colors"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#12344A]/80 via-[#0B1528]/90 to-[#070B14] p-6 shadow-lg transition-all hover:-translate-y-1 hover:border-cyan-400/45"
               >
                 <div>
                   <span className="flex size-11 items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 text-cyan-300">

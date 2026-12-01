@@ -2,7 +2,6 @@ import { shareMetadata } from "@/lib/site";
 import {
   ServicesHeroSection,
   DivisionsOverviewSection,
-  DetailedDivisionsSection,
   WhyChooseBizLinkSection,
   HowWeWorkSection,
   IndustriesServedSection,
@@ -33,10 +32,7 @@ export default function ServicesPage() {
       {/* 3. Complete Service Directory — Interactive Search & Division Filters */}
       <CompleteServiceDirectory />
 
-      {/* 4. Detailed Division Information — Alternating Layout for Each of the 5 Divisions */}
-      <DetailedDivisionsSection />
-
-      {/* 5. Why Choose BizLink? — Strictly Verified Credentials */}
+      {/* 4. Why Choose BizLink? — Strictly Verified Credentials */}
       <WhyChooseBizLinkSection />
 
       {/* 6. How We Work — 5-Step Process Timeline */}

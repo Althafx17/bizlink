@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
@@ -33,6 +33,15 @@ interface FlattenedServiceItem {
 export function CompleteServiceDirectory() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [showAll, setShowAll] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   const allServices: FlattenedServiceItem[] = useMemo(
     () =>
@@ -69,6 +78,11 @@ export function CompleteServiceDirectory() {
     });
   }, [allServices, selectedCategory, searchQuery]);
 
+  const displayLimit = isMobile ? 3 : 6;
+  const visibleServices = showAll || searchQuery.trim() || selectedCategory !== "all"
+    ? filteredServices
+    : filteredServices.slice(0, displayLimit);
+
   return (
     <section
       id="service-directory"
@@ -90,7 +104,7 @@ export function CompleteServiceDirectory() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm font-semibold text-slate-300">
-            Showing <span className="text-cyan-300 font-bold">{filteredServices.length}</span> of{" "}
+            Showing <span className="text-cyan-300 font-bold">{visibleServices.length}</span> of{" "}
             <span className="text-white font-bold">{totalCatalogServiceCount}</span> services across 5 divisions
           </p>
         </div>
@@ -156,7 +170,7 @@ export function CompleteServiceDirectory() {
         {/* Single Unified Services Grid */}
         {filteredServices.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredServices.map((item) => {
+            {visibleServices.map((item) => {
               const badgeStyle =
                 divisionBadgeColors[item.divisionId] ??
                 "bg-cyan-500/15 border-cyan-400/30 text-cyan-300";
@@ -229,10 +243,20 @@ export function CompleteServiceDirectory() {
               onClick={() => {
                 setSelectedCategory("all");
                 setSearchQuery("");
+                setShowAll(false);
               }}
               className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-cyan-400/40 bg-cyan-500/10 px-6 py-2.5 text-sm font-bold text-cyan-300 hover:bg-cyan-500/20 cursor-pointer"
             >
               Reset Search &amp; Filters
+            </button>
+          </div>
+        )}
+
+        {!searchQuery.trim() && selectedCategory === "all" && filteredServices.length > displayLimit && (
+          <div className="mt-8 flex justify-center">
+            <button type="button" onClick={() => setShowAll((current) => !current)} className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-500/10 px-6 py-3 text-sm font-bold text-cyan-200 transition hover:bg-cyan-500/20 hover:border-cyan-300">
+              <span>{showAll ? "Show Less" : "View More Services"}</span>
+              <ArrowRight size={16} className={showAll ? "-rotate-90" : "rotate-90"} aria-hidden="true" />
             </button>
           </div>
         )}

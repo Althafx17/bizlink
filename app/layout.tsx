@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNavbar } from "@/components/layout/site-navbar";
+import { MotionProvider } from "@/components/shared/motion-provider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -59,9 +60,11 @@ export default function RootLayout({
             </Script>
           </>
         )}
-        <SiteNavbar />
-        {children}
-        <SiteFooter />
+        <MotionProvider>
+          <SiteNavbar />
+          {children}
+          <SiteFooter />
+        </MotionProvider>
       </body>
     </html>
   );

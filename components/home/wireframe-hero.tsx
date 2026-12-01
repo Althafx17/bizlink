@@ -170,14 +170,14 @@ export function WireframeHero() {
             initial={{ opacity: 1, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center items-center text-center lg:items-start lg:text-left"
+            className="lg:col-span-6 xl:col-span-6 flex flex-col justify-start items-start text-left"
           >
             {/* Main Headline */}
             <motion.h1
               initial={{ opacity: 1, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 lg:mt-0 text-[clamp(2.35rem,7vw,3.5rem)] lg:text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.15] lg:leading-[1.06] font-black tracking-tight text-white uppercase"
+              className="mt-8 lg:mt-0 text-[clamp(3rem,10vw,5rem)] lg:text-[clamp(3.35rem,5vw,5rem)] leading-[1.04] font-black tracking-tight text-white uppercase"
             >
               All Business <br className="hidden sm:inline" />
               <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-blue-400 bg-clip-text text-transparent">
@@ -202,7 +202,7 @@ export function WireframeHero() {
               initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="mt-6 lg:mt-7 w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3"
+              className="mt-6 lg:mt-7 w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-start gap-3"
             >
               <Link
                 href="/services"
@@ -236,9 +236,9 @@ export function WireframeHero() {
               initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.38 }}
-              className="mt-7 lg:mt-8 pt-5 border-t border-white/10 grid grid-cols-3 gap-4 w-full max-w-lg mx-auto justify-self-center justify-items-center text-center lg:mx-0"
+              className="mt-7 lg:mt-8 pt-5 border-t border-white/10 grid grid-cols-3 gap-4 w-full max-w-lg justify-self-start justify-items-start text-left"
             >
-              <div className="flex flex-col items-center text-center">
+              <div className="flex flex-col items-start text-left">
                 <AnimatedCounter
                   value={15}
                   suffix="+"
@@ -249,7 +249,7 @@ export function WireframeHero() {
                   Years Exp
                 </span>
               </div>
-              <div className="flex flex-col items-center text-center">
+              <div className="flex flex-col items-start text-left">
                 <AnimatedCounter
                   value={10_000}
                   suffix="+"
@@ -260,7 +260,7 @@ export function WireframeHero() {
                   Clients in Qatar
                 </span>
               </div>
-              <div className="flex flex-col items-center text-center">
+              <div className="flex flex-col items-start text-left">
                 <AnimatedCounter
                   value={4}
                   suffix=" Hubs"

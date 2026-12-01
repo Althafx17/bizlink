@@ -45,7 +45,7 @@ export function ContactHero() {
                 WebkitTextStroke: "1.5px rgba(255, 255, 255, 0.4)",
               }}
             >
-              Contacts
+              Contact Us
             </span>
           </div>
 
@@ -59,7 +59,7 @@ export function ContactHero() {
 
             {/* Headline */}
             <h1 className="mt-4 text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white drop-shadow-lg">
-              Contacts
+              Contact Us
             </h1>
 
             <p className="mt-2 text-xs sm:text-sm lg:text-base text-cyan-100/90 font-medium leading-relaxed drop-shadow-md">
@@ -74,7 +74,7 @@ export function ContactHero() {
                 Home
               </Link>
               <ChevronRight size={13} className="text-white/60" />
-              <span className="text-cyan-300">Contacts</span>
+              <span className="text-cyan-300">Contact Us</span>
             </div>
           </div>
         </motion.div>

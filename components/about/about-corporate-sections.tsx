@@ -168,7 +168,7 @@ export function AboutVisionMissionSection() {
         {/* Two Large Editorial Panels */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Our Vision */}
-          <article className="rounded-xl border border-[#23384E] bg-[#0D2038] p-7 sm:p-9 flex flex-col justify-between">
+          <article className="group relative overflow-hidden rounded-3xl border border-cyan-400/25 bg-gradient-to-br from-[#12344A] via-[#0D2038] to-[#071525] p-7 sm:p-9 flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
             <div>
               <div className="flex items-center justify-between gap-4 border-b border-[#23384E] pb-5">
                 <div className="flex items-center gap-3">
@@ -194,7 +194,7 @@ export function AboutVisionMissionSection() {
           </article>
 
           {/* Our Mission */}
-          <article className="rounded-xl border border-[#23384E] bg-[#12344A]/50 p-7 sm:p-9 flex flex-col justify-between">
+          <article className="group relative overflow-hidden rounded-3xl border border-blue-400/25 bg-gradient-to-br from-[#0E2242] via-[#12344A]/80 to-[#071525] p-7 sm:p-9 flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
             <div>
               <div className="flex items-center justify-between gap-4 border-b border-[#23384E] pb-5">
                 <div className="flex items-center gap-3">
@@ -274,13 +274,13 @@ export function AboutCoreValuesSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border border-[#23384E] rounded-xl overflow-hidden bg-[#0D2038]/70 divide-y sm:divide-y-0 sm:divide-x divide-[#23384E]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {coreValues.map((val, idx) => {
             const Icon = val.icon;
             return (
               <div
                 key={val.title}
-                className="p-6 flex flex-col justify-between hover:bg-[#12344A]/40 transition-colors"
+                className="group rounded-2xl border border-[#23384E] bg-gradient-to-br from-[#12344A]/90 to-[#071525] p-6 flex flex-col justify-between shadow-lg transition-all hover:-translate-y-1 hover:border-[#22D3EE]/55"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

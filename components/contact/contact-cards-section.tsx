@@ -107,6 +107,10 @@ export function ContactCardsSection() {
                     >
                       +974 7766 1037 <span className="text-[11px] text-slate-400">(Support)</span>
                     </a>
+                    <a href={`mailto:${company.email}`} className="mt-2 inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-3 py-2 text-xs font-bold text-cyan-200 hover:bg-cyan-400/20 transition-all w-full">
+                      <Mail size={15} />
+                      <span>Email Our Team Directly</span>
+                    </a>
                   </div>
                 </div>
 

@@ -167,7 +167,7 @@ export function ServicesHeroSection() {
                   return (
                     <a
                       key={division.id}
-                      href={`#division-${division.id}`}
+                      href={`/services/${division.id}`}
                       className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0F1B30]/75 px-4 py-3 hover:border-cyan-400/45 hover:bg-[#132440] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 min-h-[56px]"
                     >
                       <div className="flex items-center gap-3.5 min-w-0">

@@ -16,6 +16,18 @@ const heroServiceVideos = [
     tagline: "100% Foreign Ownership",
   },
   {
+    id: "digital-marketing",
+    src: "/videos/SERVICES%20VIDEO/DIGITALMARKETING.mp4",
+    title: "Digital Marketing",
+    tagline: "SEO & Lead Generation",
+  },
+  {
+    id: "trading",
+    src: "/videos/services/trading.mp4",
+    title: "International Trading",
+    tagline: "Global Supply Chain",
+  },
+  {
     id: "facility-management",
     src: "/videos/services/facility-management.mp4",
     title: "Facility Management",
@@ -27,21 +39,9 @@ const heroServiceVideos = [
     title: "Automotive Mobility",
     tagline: "Fleet & Limousine",
   },
-  {
-    id: "trading",
-    src: "/videos/services/trading.mp4",
-    title: "International Trading",
-    tagline: "Global Supply Chain",
-  },
-  {
-    id: "digital-marketing",
-    src: "/videos/SERVICES%20VIDEO/DIGITALMARKETING.mp4",
-    title: "Digital Marketing",
-    tagline: "SEO & Lead Generation",
-  },
 ];
 
-const openingVideoIndex = Math.max(0, heroServiceVideos.findIndex(({ id }) => id === "digital-marketing"));
+const openingVideoIndex = 0;
 
 export function WireframeHero() {
   const sectionRef = useRef<HTMLElement>(null);

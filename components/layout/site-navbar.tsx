@@ -151,14 +151,14 @@ export function SiteNavbar() {
             data-navbar-brand
           >
             <span
-              className="relative flex size-10 items-center justify-center rounded-xl p-1.5 transition-all duration-300 md:group-hover:scale-105 bg-white/10 ring-1 ring-white/20 backdrop-blur-md shadow-inner"
+              className="relative flex size-16 shrink-0 items-center justify-center p-0 transition-transform duration-300 md:group-hover:scale-105"
             >
               <Image
                 src="/images/bizlink-logo-transparent-1.png"
                 alt="BizLink"
-                width={36}
-                height={36}
-                className="h-7 w-auto object-contain"
+                width={64}
+                height={64}
+                className="h-14 w-auto object-contain"
                 priority
               />
             </span>

@@ -33,6 +33,10 @@ import {
   verifiedIndustries,
   workflowSteps,
 } from "@/content/services-directory";
+import {
+  MobileExpandableCards,
+  type ExpandableCardItem,
+} from "@/components/shared/mobile-expandable-cards";
 
 const divisionColorThemes = [
   {
@@ -206,6 +210,26 @@ export function ServicesHeroSection() {
    SECTION 2: FIVE CORE BUSINESS DIVISIONS
    ═══════════════════════════════════════════════════════════════════════════ */
 export function DivisionsOverviewSection() {
+  const mobileDivisionCards: ExpandableCardItem[] = services.map((division, idx) => {
+    const theme = divisionColorThemes[idx % divisionColorThemes.length];
+    return {
+      id: division.id,
+      eyebrow: `Division ${division.number}`,
+      badge: division.number,
+      image: division.imageCard,
+      imageAlt: division.title,
+      title: division.title,
+      subtitle: division.tagline,
+      description: division.brochureIntro,
+      highlights: division.items,
+      accentText: theme.accentText,
+      accentBorder: theme.cardBorder,
+      badgeBg: theme.badgeBg,
+      primaryActionHref: `/services/${division.id}`,
+      primaryActionLabel: "Explore Division",
+    };
+  });
+
   return (
     <section
       aria-labelledby="divisions-overview-heading"
@@ -227,7 +251,16 @@ export function DivisionsOverviewSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Mobile View ONLY: Expandable Card-to-Modal Layout */}
+        <div className="md:hidden">
+          <MobileExpandableCards
+            groupId="services-five-core"
+            items={mobileDivisionCards}
+          />
+        </div>
+
+        {/* Tablet & Desktop View: Preserved Static Multi-Column Grid */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((division, idx) => {
             const theme = divisionColorThemes[idx % divisionColorThemes.length];
             const exampleServices = division.items.slice(0, 3);

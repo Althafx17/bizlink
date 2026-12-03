@@ -36,6 +36,7 @@ import {
 import { company, branches, principles, values, reasons, sisterConcerns } from "@/content/company";
 import { services, type ServiceDivision } from "@/content/services";
 import { InteractiveServicesShowcase } from "@/components/services/interactive-services-showcase";
+import { MobileExpandableCards } from "@/components/shared/mobile-expandable-cards";
 
 export { InteractiveServicesShowcase };
 
@@ -861,9 +862,30 @@ export function WhyBizLink() {
             </div>
           </div>
 
-          {/* Right Column: 3 Tall Image Cards + Bottom-Right Nav Arrows */}
+          {/* Right Column: Mobile Expandable Cards (<768px) + Desktop/Tablet Property Catalog Grid (>=768px) */}
           <div className="lg:col-span-8">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
+            {/* Mobile View ONLY: Shared-Layout Expandable Cards */}
+            <div className="md:hidden">
+              <MobileExpandableCards
+                groupId="contact-why-partner"
+                items={reasons.map((r, i) => ({
+                  id: `reason-${i}`,
+                  eyebrow: r.tagline,
+                  badge: `0${i + 1} · ${r.stat}`,
+                  image: r.image,
+                  imageAlt: r.title,
+                  title: r.title,
+                  subtitle: `${r.stat} · ${r.tagline}`,
+                  description: r.body,
+                  primaryActionHref: "/services",
+                  primaryActionLabel: "Explore Our Services",
+                }))}
+              />
+            </div>
+
+            {/* Tablet & Desktop View: Preserved Original Cards & Arrows */}
+            <div className="hidden md:block">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
               {reasons.map((r, i) => {
                 const isActive = i === activeCard;
                 return (
@@ -911,26 +933,27 @@ export function WhyBizLink() {
                   </div>
                 );
               })}
-            </div>
+              </div>
 
-            {/* Bottom-Right Circular Navigation Arrows matching Reference */}
-            <div className="flex items-center justify-end gap-3 mt-8">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous highlight"
-                className="flex size-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 hover:bg-white/15 hover:text-white transition-all active:scale-95 cursor-pointer"
-              >
-                <ArrowLeft size={17} />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next highlight"
-                className="flex size-10 items-center justify-center rounded-full bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-all shadow-md shadow-cyan-500/25 active:scale-95 cursor-pointer"
-              >
-                <ArrowRight size={17} />
-              </button>
+              {/* Bottom-Right Circular Navigation Arrows matching Reference */}
+              <div className="flex items-center justify-end gap-3 mt-8">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous highlight"
+                  className="flex size-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/70 hover:bg-white/15 hover:text-white transition-all active:scale-95 cursor-pointer"
+                >
+                  <ArrowLeft size={17} />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next highlight"
+                  className="flex size-10 items-center justify-center rounded-full bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-all shadow-md shadow-cyan-500/25 active:scale-95 cursor-pointer"
+                >
+                  <ArrowRight size={17} />
+                </button>
+              </div>
             </div>
           </div>
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { siteUrl, localBusiness } from "@/lib/site";
 import type { ReactNode } from "react";
@@ -8,10 +8,11 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNavbar } from "@/components/layout/site-navbar";
 import { MotionProvider } from "@/components/shared/motion-provider";
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
   display: "swap",
   variable: "--font-inter",
+  weight: "100 900",
 });
 
 const siteTitle = "BizLink Trading and Contracting Services WLL";

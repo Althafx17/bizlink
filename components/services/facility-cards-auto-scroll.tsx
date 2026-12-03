@@ -52,7 +52,7 @@ const facilityServiceCards: ServiceCard[] = [
     id: "floor-tiling-polishing",
     title: "Floor Tiling & Surface Restoration",
     category: "Marble & Epoxy Finishes",
-    image: "/images/services/fdacility maintainace.jpg",
+    image: "/images/services/fdacility maintainace.webp",
     badge: "Industrial & Luxury",
     scope: "Diamond pad marble honing & warehouse epoxy",
   },

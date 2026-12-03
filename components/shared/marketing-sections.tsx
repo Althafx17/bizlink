@@ -524,7 +524,7 @@ export function CompanyStory({ standalone = false }: { standalone?: boolean }) {
                   className="relative size-32 sm:size-36 rounded-2xl bg-white border border-cyan-400/30 p-2 flex items-center justify-center shadow-lg overflow-hidden"
                 >
                   <Image
-                    src="/images/vision and mission.jpg"
+                    src="/images/vision and mission.webp"
                     alt="Our Vision"
                     width={150}
                     height={150}
@@ -572,7 +572,7 @@ export function CompanyStory({ standalone = false }: { standalone?: boolean }) {
                   className="relative size-32 sm:size-36 rounded-2xl bg-white border border-amber-400/30 p-2 flex items-center justify-center shadow-lg overflow-hidden"
                 >
                   <Image
-                    src="/images/mission.png"
+                    src="/images/mission.webp"
                     alt="Our Mission 3D Bullseye Target"
                     width={150}
                     height={150}

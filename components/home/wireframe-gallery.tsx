@@ -48,7 +48,7 @@ const homeServices: ServiceDivisionItem[] = [
     ],
     ctaText: "View Details & Scope",
     ctaHref: "/services/business-corporate",
-    image: "/images/services/brochure/business-corporate-main.jpg",
+    image: "/images/services/brochure/business-corporate-main.webp",
     icon: Building2,
   },
   {
@@ -65,7 +65,7 @@ const homeServices: ServiceDivisionItem[] = [
     ],
     ctaText: "View Details & Scope",
     ctaHref: "/services/digital-creative",
-    image: "/images/services/sub service/Digital & Creative Solutions 1.jpg",
+    image: "/images/services/sub service/Digital & Creative Solutions 1.webp",
     icon: Cpu,
   },
   {
@@ -116,7 +116,7 @@ const homeServices: ServiceDivisionItem[] = [
     ],
     ctaText: "View Details & Scope",
     ctaHref: "/services/automotive",
-    image: "/images/services/sub service/AUTOMOBILE AND SERVICES.png",
+    image: "/images/services/sub service/AUTOMOBILE AND SERVICES.webp",
     icon: Car,
   },
 ];

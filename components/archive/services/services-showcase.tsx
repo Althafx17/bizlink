@@ -36,8 +36,8 @@ export const showcaseServices: readonly ShowcaseService[] = [
       "PRO & Government Visas",
       "WPS Payroll Support",
     ],
-    bgImage: "/images/services/sub service/Business & Corporate Solutions.jpg",
-    cardImage: "/images/services/sub service/Business & Corporate Solutions.jpg",
+    bgImage: "/images/services/sub service/Business & Corporate Solutions.webp",
+    cardImage: "/images/services/sub service/Business & Corporate Solutions.webp",
     link: "/services#business-corporate",
   },
   {
@@ -74,8 +74,8 @@ export const showcaseServices: readonly ShowcaseService[] = [
       "Gypsum & Glass Partitions",
       "Electrical & Plumbing Works",
     ],
-    bgImage: "/images/services/fdacility maintainace.jpg",
-    cardImage: "/images/services/fdacility maintainace.jpg",
+    bgImage: "/images/services/fdacility maintainace.webp",
+    cardImage: "/images/services/fdacility maintainace.webp",
     link: "/services#facility-maintenance",
   },
   {
@@ -93,8 +93,8 @@ export const showcaseServices: readonly ShowcaseService[] = [
       "Windshield Replacement",
       "Fleet Maintenance Support",
     ],
-    bgImage: "/images/services/sub service/AUTOMOBILE AND SERVICES.png",
-    cardImage: "/images/services/sub service/AUTOMOBILE AND SERVICES.png",
+    bgImage: "/images/services/sub service/AUTOMOBILE AND SERVICES.webp",
+    cardImage: "/images/services/sub service/AUTOMOBILE AND SERVICES.webp",
     link: "/services#automotive",
   },
   {
@@ -112,8 +112,8 @@ export const showcaseServices: readonly ShowcaseService[] = [
       "Digital Marketing & SEO",
       "Corporate IT & Cloud Setup",
     ],
-    bgImage: "/images/services/sub service/Digital & Creative Solutions 2.jpg",
-    cardImage: "/images/services/sub service/Digital & Creative Solutions 1.jpg",
+    bgImage: "/images/services/sub service/Digital & Creative Solutions 2.webp",
+    cardImage: "/images/services/sub service/Digital & Creative Solutions 1.webp",
     link: "/services#digital-creative",
   },
 ] as const;

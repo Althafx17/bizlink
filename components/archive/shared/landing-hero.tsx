@@ -28,7 +28,7 @@ function HeroNavigation({ homeHref }: { homeHref: string }) {
     <header className={styles.navbar}>
       <Link href={homeHref} className={styles.navBrand}>
         <span className={styles.navEmblem} aria-hidden="true">
-          <Image src="/images/bizlink-logo-transparent-1.png" alt="" width={1120} height={910} sizes="66px" />
+          <Image src="/images/bizlink-logo-transparent-1.webp" alt="" width={1120} height={910} sizes="66px" />
         </span>
         BizLink
       </Link>
@@ -55,7 +55,7 @@ export function LandingHero({ about, homeHref = "/" }: { about: ReactNode; homeH
             <p className={styles.kicker}>A PATHAS GROUP COMPANY · DOHA, QATAR</p>
             <div className={styles.brand}>
               <Image
-                src="/images/bizlink-logo-transparent-1.png"
+                src="/images/bizlink-logo-transparent-1.webp"
                 alt="BizLink"
                 width={1120}
                 height={910}

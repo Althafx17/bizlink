@@ -28,7 +28,7 @@ import {
 
 /* Distinct, non-overlapping corporate photography for the 3 Why-Partner cards */
 const partnerCardPhotos = [
-  "/images/about/luxury_boardroom_skyline.jpg",
+  "/images/about/luxury_boardroom_skyline.webp",
   "/images/about/doha-corporate.webp",
   "/images/about/trading-hub.webp",
 ] as const;

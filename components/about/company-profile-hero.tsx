@@ -20,10 +20,6 @@ export function CompanyProfileHero({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Editorial Corporate Typography & Verified Credentials */}
           <div className="lg:col-span-6 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 rounded-md border border-[#23384E] bg-[#0D2038] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#22D3EE]">
-              <span>Corporate Profile · {company.registration} · Est. {company.since}</span>
-            </div>
-
             <div className="space-y-2">
               <h1
                 id="about-hero-heading"

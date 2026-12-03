@@ -56,7 +56,7 @@ export function WireframeVisionMission() {
               <div className="shrink-0 flex items-center justify-center">
                 <div className="relative size-28 sm:size-32 rounded-2xl bg-white/95 border border-cyan-400/40 p-2 flex items-center justify-center shadow-lg shadow-cyan-950/50 overflow-hidden">
                   <Image
-                    src="/images/vision and mission.jpg"
+                    src="/images/vision and mission.webp"
                     alt="Our Vision"
                     width={130}
                     height={130}
@@ -98,7 +98,7 @@ export function WireframeVisionMission() {
               <div className="shrink-0 flex items-center justify-center">
                 <div className="relative size-28 sm:size-32 rounded-2xl bg-white/95 border border-amber-400/40 p-2 flex items-center justify-center shadow-lg shadow-amber-950/50 overflow-hidden">
                   <Image
-                    src="/images/mission.png"
+                    src="/images/mission.webp"
                     alt="Our Mission 3D Bullseye Target"
                     width={130}
                     height={130}

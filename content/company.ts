@@ -88,7 +88,7 @@ export const sisterConcerns = [
     category: "Fashion & Lifestyle Retail",
     badgeColor: "from-amber-500 to-orange-600",
     image: "/images/sister-companies/pathas-gallery-bg.webp",
-    logo: "/images/sister-companies/pathas-gallery-logo.png",
+    logo: "/images/sister-companies/pathas-gallery-logo.webp",
     description: "Premium fashion, designer garments, and lifestyle apparel showroom serving Qatar since 2010.",
   },
   {
@@ -100,7 +100,7 @@ export const sisterConcerns = [
     category: "Luxury Mobility & Limousine",
     badgeColor: "from-orange-500 to-red-600",
     image: "/images/sister-companies/aapco-limousine-bg.webp",
-    logo: "/images/sister-companies/aapco-limousine-logo.png",
+    logo: "/images/sister-companies/aapco-limousine-logo.webp",
     description: "VIP executive chauffeur, luxury fleet mobility, and corporate transfer solutions across Qatar.",
   },
   {
@@ -112,7 +112,7 @@ export const sisterConcerns = [
     category: "Import, Export & Logistics",
     badgeColor: "from-blue-600 to-cyan-600",
     image: "/images/sister-companies/pathas-imports-bg.webp",
-    logo: "/images/sister-companies/pathas-imports-logo.png",
+    logo: "/images/sister-companies/pathas-imports-logo.webp",
     description: "International trading, global procurement, cargo logistics, and supply distribution network.",
   },
 ] as const;
@@ -122,7 +122,7 @@ export const reasons = [
     title: "Integrated Single Point of Contact",
     tagline: "One Roof Accountability",
     body: "Eliminate multiple fragmented vendors. Access 35+ professional corporate, facility, automotive, and creative services through a single trusted partner.",
-    image: "/images/about/luxury_boardroom_skyline.jpg",
+    image: "/images/about/luxury_boardroom_skyline.webp",
     stat: "35+ Services",
   },
   {

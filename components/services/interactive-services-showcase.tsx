@@ -57,7 +57,7 @@ export const catalogServices: readonly CatalogServiceItem[] = [
     title: "Company Formation & 100% Foreign Ownership",
     subtitle: "Commercial Registration (CR), Trade Licensing & MOCI Approvals",
     categoryTag: "Corporate & Legal Setup",
-    image: "/images/services/sub service/Business & Corporate Solutions.jpg",
+    image: "/images/services/sub service/Business & Corporate Solutions.webp",
     engagementType: "Express Setup",
     turnaround: "2-3 Days",
     specs: {
@@ -81,7 +81,7 @@ export const catalogServices: readonly CatalogServiceItem[] = [
     title: "Typing, PRO & Government Document Clearing",
     subtitle: "Visas, Labour Quota, Ministry Approvals & WPS Assistance",
     categoryTag: "Government Clearing",
-    image: "/images/services/sub service/Business & Corporate Solutions.jpg",
+    image: "/images/services/sub service/Business & Corporate Solutions.webp",
     engagementType: "Express Setup",
     turnaround: "24-48 Hours",
     specs: {
@@ -105,7 +105,7 @@ export const catalogServices: readonly CatalogServiceItem[] = [
     title: "Digital Marketing, SEO & High-Impact Ads",
     subtitle: "Full-Funnel Meta, Google, TikTok & Qualified Lead Generation",
     categoryTag: "Growth Marketing",
-    image: "/images/services/sub service/Digital & Creative Solutions 1.jpg",
+    image: "/images/services/sub service/Digital & Creative Solutions 1.webp",
     engagementType: "Monthly Package",
     turnaround: "Weekly / Monthly",
     specs: {
@@ -129,7 +129,7 @@ export const catalogServices: readonly CatalogServiceItem[] = [
     title: "Content Creation & Cinematic AI Video",
     subtitle: "Short-Form Reels, Corporate Media & AI Video Storytelling",
     categoryTag: "Media Production",
-    image: "/images/services/sub service/Digital & Creative Solutions 2.jpg",
+    image: "/images/services/sub service/Digital & Creative Solutions 2.webp",
     engagementType: "Monthly Package",
     turnaround: "3-5 Days",
     specs: {
@@ -153,7 +153,7 @@ export const catalogServices: readonly CatalogServiceItem[] = [
     title: "Website & E-Commerce Application Development",
     subtitle: "Next.js Platforms, Shopify, QPay Gateways & PWA Speed",
     categoryTag: "Web & Platforms",
-    image: "/images/services/sub service/Digital & Creative Solutions 1.jpg",
+    image: "/images/services/sub service/Digital & Creative Solutions 1.webp",
     engagementType: "Express Setup",
     turnaround: "3-5 Days",
     specs: {
@@ -225,7 +225,7 @@ export const catalogServices: readonly CatalogServiceItem[] = [
     title: "Annual Maintenance Contracts (AMC) & MEP Works",
     subtitle: "HVAC Servicing, Electrical, Plumbing & Emergency Building Care",
     categoryTag: "Facility Engineering",
-    image: "/images/services/fdacility maintainace.jpg",
+    image: "/images/services/fdacility maintainace.webp",
     engagementType: "Contract / AMC",
     turnaround: "Annual AMC",
     specs: {
@@ -273,7 +273,7 @@ export const catalogServices: readonly CatalogServiceItem[] = [
     title: "Doorstep Mobile Car Wash & Premium Detailing",
     subtitle: "Steam Cleaning, Paint Protection, Interior Disinfection & Wax",
     categoryTag: "Mobile Automotive",
-    image: "/images/services/sub service/AUTOMOBILE AND SERVICES.png",
+    image: "/images/services/sub service/AUTOMOBILE AND SERVICES.webp",
     engagementType: "Turnkey / Retail",
     turnaround: "Same-Day",
     specs: {
@@ -297,7 +297,7 @@ export const catalogServices: readonly CatalogServiceItem[] = [
     title: "Auto Glass Inspection & Windshield Replacement",
     subtitle: "OEM Certified Glass, Crack Repair & On-Site Installation",
     categoryTag: "Auto Glass Care",
-    image: "/images/services/sub service/AUTOMOBILE AND SERVICES.png",
+    image: "/images/services/sub service/AUTOMOBILE AND SERVICES.webp",
     engagementType: "Express Setup",
     turnaround: "Same-Day",
     specs: {

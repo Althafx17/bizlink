@@ -51,14 +51,8 @@ export function ContactHero() {
 
           {/* Left Hero Content */}
           <div className="relative z-10 max-w-xl">
-            {/* Small emblem / pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1 text-[11px] font-black uppercase tracking-[0.2em] text-cyan-300 backdrop-blur-md">
-              <span className="size-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)] animate-pulse" />
-              <span>Direct Connectivity · Doha</span>
-            </div>
-
             {/* Headline */}
-            <h1 className="mt-4 text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white drop-shadow-lg">
+            <h1 className="mt-0 text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white drop-shadow-lg">
               Contact Us
             </h1>
 

@@ -48,8 +48,8 @@ export const services: readonly ServiceDivision[] = [
     tagline: "Simplifying Business. Supporting Growth. Creating Opportunities.",
     highlight: "Your Business Journey, Made Simple WithUs",
     description: "Corporate Licensing, PRO Services & Compliance",
-    imageCard: "/images/services/business and cooperate.jpg",
-    brochureMainImage: "/images/services/brochure/business-corporate-main.jpg",
+    imageCard: "/images/services/business and cooperate.webp",
+    brochureMainImage: "/images/services/brochure/business-corporate-main.webp",
     iconName: "building",
     brochurePage: "www.bizlinkqatar.com 03",
     brochureIntro:
@@ -73,7 +73,7 @@ export const services: readonly ServiceDivision[] = [
         id: "company-formation",
         title: "Business Consulting & Company Formation",
         tagline: "100% Foreign Ownership & LLC Incorporation",
-        image: "/images/about/luxury_boardroom_skyline.jpg",
+        image: "/images/about/luxury_boardroom_skyline.webp",
         description:
           "Comprehensive corporate structuring under Qatar Foreign Investment Law No. 1 of 2019. We advise on optimal legal vehicles—Limited Liability Companies (W.L.L./LLC), Sole Proprietorships, Branch of Foreign Companies, Trade Representative Offices, and Free Zone entities (QFZ, QFC, Manateq). From initial feasibility and trade name reservation to drafting Articles of Association (AOA) authenticated at the Ministry of Justice.",
         deliverables: [
@@ -122,7 +122,7 @@ export const services: readonly ServiceDivision[] = [
         id: "typing-pro-services",
         title: "Typing, PRO & Documentation Services",
         tagline: "Government Liaison at Bin Mahmoud & Ain Khalid Desks",
-        image: "/images/services/bizlink professional.jpg",
+        image: "/images/services/bizlink professional.webp",
         description:
           "Full-spectrum Public Relations Officer (PRO) operations handled by our licensed government liaison teams. Operating from our Ain Khalid Head Office and Bin Mahmoud Typing Centre, we process work residency permits, family visas, labour contract submissions on the Ministry of Labour portal, Hamad Health Cards, medical commission appointments, and CID fingerprinting clearances.",
         deliverables: [
@@ -139,7 +139,7 @@ export const services: readonly ServiceDivision[] = [
         id: "translation-attestation",
         title: "Translation & Attestation",
         tagline: "Ministry of Foreign Affairs & Consular Legalization",
-        image: "/images/services/sub-services/translation-attestation.jpg",
+        image: "/images/services/sub-services/translation-attestation.webp",
         description:
           "Sworn, certified legal translations in Arabic, English, French, Hindi, and Urdu recognized by all Qatar ministries, courts, and embassies. We manage the complete attestation chain for foreign personal and corporate documents—including educational degrees, marriage certificates, board resolutions, certificates of incumbency, and powers of attorney.",
         deliverables: [
@@ -155,7 +155,7 @@ export const services: readonly ServiceDivision[] = [
         id: "bank-wps-assistance",
         title: "Bank Account & WPS Assistance",
         tagline: "Wage Protection System & Corporate Banking",
-        image: "/images/services/service boss bizlink.jpg",
+        image: "/images/services/service boss bizlink.webp",
         description:
           "Direct assistance navigating Qatar's stringent corporate banking compliance. We compile and vet comprehensive Know-Your-Customer (KYC) dossiers for corporate account opening at premier institutions including QNB, Commercial Bank, and Doha Bank. Furthermore, we configure and maintain monthly Wage Protection System (WPS) compliance via validated Salary Information File (SIF) generation.",
         deliverables: [
@@ -171,7 +171,7 @@ export const services: readonly ServiceDivision[] = [
         id: "auditing-bookkeeping",
         title: "Auditing & Bookkeeping",
         tagline: "General Tax Authority (GTA) & Dhareeba Compliance",
-        image: "/images/services/sub-services/auditing-bookkeeping.jpg",
+        image: "/images/services/sub-services/auditing-bookkeeping.webp",
         description:
           "Certified financial record keeping, monthly management accounts, VAT readiness, and tax return filing with Qatar's General Tax Authority (GTA) via the Dhareeba digital tax portal. We partner with licensed Qatari audit firms to deliver annual audited financial statements compliant with International Financial Reporting Standards (IFRS).",
         deliverables: [
@@ -187,7 +187,7 @@ export const services: readonly ServiceDivision[] = [
         id: "ecommerce-setup",
         title: "E-Commerce & Online Business Setup",
         tagline: "Digital Commercial Licensing & Merchant Payment Gateways",
-        image: "/images/services/sub-services/ecommerce-setup.jpg",
+        image: "/images/services/sub-services/ecommerce-setup.webp",
         description:
           "Specialized licensing pathways for online storefronts, digital service apps, and marketplace platforms operating in Qatar. We obtain the required MOCI e-commerce commercial activity approvals, draft bilingual terms of service compliant with Qatar Consumer Protection laws, and coordinate merchant integration with Qatar payment gateways (SkipCash, Dibsy, QNB E-Gateway).",
         deliverables: [
@@ -254,7 +254,7 @@ export const services: readonly ServiceDivision[] = [
     tagline: "Building Brands. Connecting Audiences. Growing Businesses.",
     highlight: "Grow Your Brand, With BizLink",
     description: "Digital Marketing, Web Development & Brand Identity",
-    imageCard: "/images/services/bizlink digital service.jpg",
+    imageCard: "/images/services/bizlink digital service.webp",
     brochureMainImage: "/images/services/brochure/digital-creative-main.webp",
     iconName: "monitor",
     brochurePage: "www.bizlinkqatar.com 04",
@@ -277,7 +277,7 @@ export const services: readonly ServiceDivision[] = [
         id: "digital-marketing-seo",
         title: "Digital Marketing & SEO",
         tagline: "Google Rankings & High-ROI Performance Campaigns",
-        image: "/images/services/sub service/DEGITAL MARKETING.jpg",
+        image: "/images/services/sub service/DEGITAL MARKETING.webp",
         description:
           "Targeted search engine optimization and digital ad campaigns designed for the Qatar and GCC markets. We optimize your web infrastructure for local bilingual searches (Arabic and English), dominate Google Map Pack results, and run high-conversion Google Ads (Search, Display, Performance Max) that generate verified commercial sales inquiries.",
         deliverables: [
@@ -294,7 +294,7 @@ export const services: readonly ServiceDivision[] = [
         id: "content-ai-video",
         title: "Content Creation & Ai Video",
         tagline: "4K Commercial Video Production & Motion Graphics",
-        image: "/images/services/sub service/Digital & Creative Solutions 1.jpg",
+        image: "/images/services/sub service/Digital & Creative Solutions 1.webp",
         description:
           "Cinematic commercial storytelling that stops the scroll. Our creative media team produces 4K promotional brand videos, on-site industrial photography, corporate boardroom shoots, product showcases, and dynamic motion graphics. Enhanced with generative AI video techniques for rapid turnaround and creative effects.",
         deliverables: [
@@ -310,7 +310,7 @@ export const services: readonly ServiceDivision[] = [
         id: "web-ecommerce-development",
         title: "Website & E Commerce Development",
         tagline: "Ultra-Fast Modern Web Applications & E-Stores",
-        image: "/images/services/sub service/Digital & Creative Solutions 2.jpg",
+        image: "/images/services/sub service/Digital & Creative Solutions 2.webp",
         description:
           "Custom enterprise web architecture engineered for speed, mobile responsiveness, and high conversion. Built using industry-leading modern stacks including Next.js, React, Tailwind CSS, and headless commerce. Featuring lightning-fast server-rendered performance, bank-grade SSL security, and seamless Qatari payment gateway integrations.",
         deliverables: [
@@ -327,7 +327,7 @@ export const services: readonly ServiceDivision[] = [
         id: "branding-graphic-design",
         title: "Branding & Graphic Design",
         tagline: "Corporate Identity Systems & Packaging",
-        image: "/images/services/biz link digitial services.jpg",
+        image: "/images/services/biz link digitial services.webp",
         description:
           "Comprehensive brand development that positions your business ahead of competitors. We create unforgettable logo marks, cohesive visual identities, brand typography, color palettes, luxury business cards, company profiles, vehicle fleet wraps, and retail packaging that commands prestige.",
         deliverables: [
@@ -343,7 +343,7 @@ export const services: readonly ServiceDivision[] = [
         id: "social-media-management",
         title: "Social Media Management",
         tagline: "Strategic Presence on Instagram, TikTok & LinkedIn",
-        image: "/images/services/sub-services/social-media-management.jpg",
+        image: "/images/services/sub-services/social-media-management.webp",
         description:
           "Full-funnel organic and paid social management designed to build authentic authority in Qatar. We craft tailored monthly content calendars, write engaging culturally tuned copy in Arabic and English, manage active community interactions, and deploy hyper-targeted ads across Instagram, TikTok, LinkedIn, and Facebook.",
         deliverables: [
@@ -466,7 +466,7 @@ export const services: readonly ServiceDivision[] = [
         id: "bulk-procurement-cargo",
         title: "Bulk Procurement & Cargo Services",
         tagline: "International Sourcing, Sea/Air Freight & Customs",
-        image: "/images/services/trading and supplay video image.jpg",
+        image: "/images/services/trading and supplay video image.webp",
         description:
           "Global freight forwarding and procurement operations linking Qatar with key trade hubs in China, India, and the UAE. We manage full-container load (FCL), less-than-container load (LCL), air cargo handling, customs inspection, tariff classification, and final bonded delivery to your warehouse door.",
         deliverables: [
@@ -532,7 +532,7 @@ export const services: readonly ServiceDivision[] = [
         id: "hypermarket-supply",
         title: "Retail, Wholesale & Hypermarket Supply",
         tagline: "Distribution to Leading Qatari Supermarkets",
-        image: "/images/services/sub-services/hypermarket-supply.jpg",
+        image: "/images/services/sub-services/hypermarket-supply.webp",
         description:
           "Established distribution pathways supplying major retail chains, hypermarkets (Lulu, Carrefour, Safari Mall, Al Meera), and regional trade distributors. We handle vendor registration, inventory staging, promotional displays, and fast-moving replenishment schedules.",
         deliverables: [
@@ -599,7 +599,7 @@ export const services: readonly ServiceDivision[] = [
     tagline: "Maintaining Spaces. Enhancing Environments. Ensuring Reliability.",
     highlight: "Complete Property Care",
     description: "Commercial Cleaning, MEP Repairs & AMC",
-    imageCard: "/images/services/fdacility maintainace.jpg",
+    imageCard: "/images/services/fdacility maintainace.webp",
     brochureMainImage: "/images/services/brochure/facility-maintenance-main.webp",
     iconName: "wrench",
     brochurePage: "www.bizlinkqatar.com 06",
@@ -795,7 +795,7 @@ export const services: readonly ServiceDivision[] = [
         id: "mobile-car-wash",
         title: "Mobile Car Wash & Detailing",
         tagline: "Doorstep Scratch-Free Wash Anywhere in Doha",
-        image: "/images/services/automotive-wash.jpg",
+        image: "/images/services/automotive-wash.webp",
         description:
           "On-demand mobile car wash service delivered directly to your villa, corporate office, or underground parking space. Our fully equipped mobile vans feature onboard deionized spot-free water tanks, silent generators, high-pressure foam cannons, and premium pH-balanced automotive shampoos that protect your paint against harsh desert dust.",
         deliverables: [
@@ -812,7 +812,7 @@ export const services: readonly ServiceDivision[] = [
         id: "windshield-replacement",
         title: "Windshield Replacement",
         tagline: "Certified OEM-Grade Glass Installation",
-        image: "/images/services/sub-services/windshield-replacement.jpg",
+        image: "/images/services/sub-services/windshield-replacement.webp",
         description:
           "Complete glass replacement for cracked, shattered, or severely pitted front windshields, rear screens, door windows, and panoramic sunroofs. We install certified OEM-equivalent automotive glass utilizing rapid-cure urethane adhesives that meet strict international crash safety standards and ADAS safety camera calibration.",
         deliverables: [
@@ -829,7 +829,7 @@ export const services: readonly ServiceDivision[] = [
         id: "car-detailing-interior",
         title: "Car Detailing & Interior Cleaning",
         tagline: "Deep Steam Shampooing, Leather Care & Sanitization",
-        image: "/images/services/sub service/automotive-detailing.jpg",
+        image: "/images/services/sub service/automotive-detailing.webp",
         description:
           "Intensive interior rejuvenation and exterior machine paint correction. We perform hot-water thermal steam extraction on fabric seats, carpets, and floor mats; pH-balanced cleaning and conditioning for luxury leather upholstery; AC vent ozone disinfection; and multi-stage orbital machine polishing to eliminate swirl marks and paint haze.",
         deliverables: [
@@ -846,7 +846,7 @@ export const services: readonly ServiceDivision[] = [
         id: "onsite-auto-glass",
         title: "On-Site Auto Glass Services",
         tagline: "We Come to Your Home, Office, or Breakdown Location",
-        image: "/images/services/sub service/AUTOMOBILE AND SERVICES.png",
+        image: "/images/services/sub service/AUTOMOBILE AND SERVICES.webp",
         description:
           "Eliminate the danger of driving with impaired visibility or shattered glass. Our specialized auto glass mobile units travel directly to your location anywhere across Doha, Al Rayyan, Al Wakrah, and Lusail, completing mobile replacements and repairs with zero towing required.",
         deliverables: [
@@ -862,7 +862,7 @@ export const services: readonly ServiceDivision[] = [
         id: "auto-glass-repair",
         title: "Auto Glass Inspection & Repair",
         tagline: "Windshield Chip & Crack Optical Resin Repair",
-        image: "/images/services/sub-services/auto-glass-repair.jpg",
+        image: "/images/services/sub-services/auto-glass-repair.webp",
         description:
           "Mobile windshield repair powered by Prime Glass technology. Minor stone chips, starbursts, and hairline cracks up to 6 inches are repaired on-site using vacuum-pressure optical resin injection. This restores 95%+ optical clarity and structural windshield integrity, preventing costly full windshield replacement and passing annual vehicle inspection.",
         deliverables: [

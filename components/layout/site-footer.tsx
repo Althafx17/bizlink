@@ -47,7 +47,7 @@ export function SiteFooter() {
             >
               <span className="flex size-12 items-center justify-center rounded-2xl bg-white p-2 shadow-md">
                 <Image
-                  src="/images/bizlink-logo-transparent-1.png"
+                  src="/images/bizlink-logo-transparent-1.webp"
                   alt="BizLink Logo"
                   width={90}
                   height={90}

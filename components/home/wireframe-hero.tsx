@@ -11,31 +11,41 @@ import { company } from "@/content/company";
 const heroServiceVideos = [
   {
     id: "business-setup",
-    src: "/videos/services/business-setup.mp4",
+    src: "/videos/optimized/business-setup.mp4",
+    poster: "/images/hero-posters/business-setup.webp",
+    image: "/images/services/brochure/business-corporate-main.webp",
     title: "Corporate & Licensing",
     tagline: "100% Foreign Ownership",
   },
   {
     id: "digital-marketing",
-    src: "/videos/SERVICES%20VIDEO/DIGITALMARKETING.mp4",
+    src: "/videos/optimized/digital-marketing.mp4",
+    poster: "/images/hero-posters/digital-marketing.webp",
+    image: "/images/services/sub service/Digital & Creative Solutions 1.webp",
     title: "Digital Marketing",
     tagline: "SEO & Lead Generation",
   },
   {
     id: "trading",
-    src: "/videos/services/trading.mp4",
+    src: "/videos/optimized/trading.mp4",
+    poster: "/images/hero-posters/trading.webp",
+    image: "/images/services/brochure/trading-supply-main.webp",
     title: "International Trading",
     tagline: "Global Supply Chain",
   },
   {
     id: "facility-management",
-    src: "/videos/services/facility-management.mp4",
+    src: "/videos/optimized/facility-management.mp4",
+    poster: "/images/hero-posters/facility-management.webp",
+    image: "/images/services/brochure/facility-maintenance-main.webp",
     title: "Facility Management",
     tagline: "Commercial Operations",
   },
   {
     id: "automotive",
-    src: "/videos/services/automotive.mp4",
+    src: "/videos/optimized/automotive.mp4",
+    poster: "/images/hero-posters/automotive.webp",
+    image: "/images/services/sub service/AUTOMOBILE AND SERVICES.webp",
     title: "Automotive Mobility",
     tagline: "Fleet & Limousine",
   },
@@ -49,17 +59,10 @@ export function WireframeHero() {
   const [isMobile, setIsMobile] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const nextVideoPreloadRef = useRef<HTMLVideoElement | null>(null);
   const selectedVideo = heroServiceVideos[currentVideoIdx];
 
   const handleVideoEnded = () => {
-    if (isMobile) {
-      const video = videoRef.current;
-      if (video) {
-        video.currentTime = 0;
-        void video.play().catch(() => undefined);
-      }
-      return;
-    }
     setCurrentVideoIdx((prev) => (prev + 1) % heroServiceVideos.length);
   };
 
@@ -71,6 +74,16 @@ export function WireframeHero() {
 
     return () => mobileQuery.removeEventListener("change", syncMobileMode);
   }, []);
+
+  useEffect(() => {
+    if (!isMobile || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(() => {
+      setCurrentVideoIdx((prev) => (prev + 1) % heroServiceVideos.length);
+    }, 4500);
+
+    return () => window.clearInterval(timer);
+  }, [isMobile]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -86,6 +99,22 @@ export function WireframeHero() {
       video.load();
     };
 
+    const mobileViewport = window.matchMedia("(max-width: 767px)").matches;
+    const nextVideo = heroServiceVideos[(currentVideoIdx + 1) % heroServiceVideos.length];
+
+    const preloadNextVideo = () => {
+      if (!active || mobileViewport || isMobile || !nextVideo) return;
+      if (nextVideoPreloadRef.current?.src.endsWith(nextVideo.src)) return;
+
+      const preloadVideo = document.createElement("video");
+      preloadVideo.preload = "auto";
+      preloadVideo.muted = true;
+      preloadVideo.playsInline = true;
+      preloadVideo.src = nextVideo.src;
+      preloadVideo.load();
+      nextVideoPreloadRef.current = preloadVideo;
+    };
+
     const requestPlayback = () => {
       if (!active || document.hidden || reducedMotion.matches || !video.paused) return;
 
@@ -97,15 +126,28 @@ export function WireframeHero() {
         video.src = selectedVideo.src;
       }
 
-      void video.play()?.catch((error: unknown) => {
+      const playWhenReady = () => void video.play()?.catch((error: unknown) => {
         if (active && !reducedMotion.matches && error instanceof DOMException && error.name === "NotAllowedError") {
           setAutoplayBlocked(true);
         }
       });
+
+      if (video.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) {
+        playWhenReady();
+      } else {
+        video.addEventListener("canplaythrough", playWhenReady, { once: true });
+        video.load();
+      }
+    };
+
+    const onTimeUpdate = () => {
+      if (video.duration > 0 && video.currentTime / video.duration >= 0.8) {
+        preloadNextVideo();
+      }
     };
 
     const syncPlayback = () => {
-      if (reducedMotion.matches) {
+      if (mobileViewport || isMobile || reducedMotion.matches) {
         releaseSource();
         setAutoplayBlocked(false);
       } else {
@@ -117,6 +159,7 @@ export function WireframeHero() {
       if (entries.some((entry) => entry.isIntersecting)) requestPlayback();
     });
     visibilityObserver.observe(video);
+    video.addEventListener("timeupdate", onTimeUpdate);
     reducedMotion.addEventListener("change", syncPlayback);
     document.addEventListener("visibilitychange", requestPlayback);
     window.addEventListener("pageshow", requestPlayback);
@@ -125,12 +168,13 @@ export function WireframeHero() {
     return () => {
       active = false;
       visibilityObserver.disconnect();
+      video.removeEventListener("timeupdate", onTimeUpdate);
       reducedMotion.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", requestPlayback);
       window.removeEventListener("pageshow", requestPlayback);
       releaseSource();
     };
-  }, [selectedVideo.src]);
+  }, [currentVideoIdx, isMobile, selectedVideo.src]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -231,6 +275,37 @@ export function WireframeHero() {
               </a>
             </motion.div>
 
+            {/* Mobile replacement for the desktop video showcase: image-only carousel in the same sequence */}
+            <div className="mt-8 w-full lg:hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-cyan-400/35 bg-[#0B1B36] shadow-[0_0_45px_rgba(0,180,255,0.2)]">
+                <Image
+                  src={selectedVideo.image}
+                  alt={selectedVideo.title}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 0px"
+                  className="object-cover transition-opacity duration-500"
+                  priority={currentVideoIdx === openingVideoIndex}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/90 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">{selectedVideo.tagline}</p>
+                  <p className="mt-1 text-lg font-black uppercase tracking-tight text-white">{selectedVideo.title}</p>
+                </div>
+                <div className="absolute right-4 top-4 z-10 flex items-center gap-1.5">
+                  {heroServiceVideos.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setCurrentVideoIdx(idx)}
+                      aria-label={`Show ${item.title}`}
+                      aria-pressed={idx === currentVideoIdx}
+                      className={`h-1.5 rounded-full transition-all ${idx === currentVideoIdx ? "w-7 bg-cyan-300" : "w-2.5 bg-white/45"}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
             {/* Quick Metrics Bar with Animated Number Counters */}
             <motion.div
               initial={{ opacity: 1, y: 20 }}
@@ -290,10 +365,10 @@ export function WireframeHero() {
                     autoPlay
                     muted
                     playsInline
-                    loop={isMobile}
+                    loop={false}
                     onEnded={handleVideoEnded}
                     onPlaying={() => setAutoplayBlocked(false)}
-                    poster="/images/about/luxury_boardroom_skyline.jpg"
+                    poster={selectedVideo.poster}
                     preload="none"
                     className="h-full w-full object-cover object-center scale-105 transition-opacity duration-700"
                     aria-label={`BizLink Hero Background - ${selectedVideo.title}`}
@@ -301,7 +376,7 @@ export function WireframeHero() {
 
                   {/* Fallback & semantic image for accessibility & search indexing */}
                   <Image
-                    src="/images/about/luxury_boardroom_skyline.jpg"
+                    src="/images/about/luxury_boardroom_skyline.webp"
                     alt="BizLink Architectural Penthouse Arch"
                     fill
                     sizes="(min-width: 1024px) 500px, 100vw"

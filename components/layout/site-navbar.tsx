@@ -154,7 +154,7 @@ export function SiteNavbar() {
               className="relative flex size-16 shrink-0 items-center justify-center p-0 transition-transform duration-300 md:group-hover:scale-105"
             >
               <Image
-                src="/images/bizlink-logo-transparent-1.png"
+                src="/images/bizlink-logo-transparent-1.webp"
                 alt="BizLink"
                 width={64}
                 height={64}

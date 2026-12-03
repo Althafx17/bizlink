@@ -21,7 +21,7 @@ export function WireframeFooter() {
             <div className="flex flex-col sm:flex-row items-center gap-4">
               <span className="flex size-14 items-center justify-center rounded-2xl bg-white p-2.5 shadow-lg">
                 <Image
-                  src="/images/bizlink-logo-transparent-1.png"
+                  src="/images/bizlink-logo-transparent-1.webp"
                   alt="BizLink Logo"
                   width={90}
                   height={90}

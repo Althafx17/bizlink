@@ -280,7 +280,7 @@ export function AboutCoreValuesSection() {
             return (
               <div
                 key={val.title}
-                className="group rounded-2xl border border-[#23384E] bg-gradient-to-br from-[#12344A]/90 to-[#071525] p-6 flex flex-col justify-between shadow-lg transition-all hover:-translate-y-1 hover:border-[#22D3EE]/55"
+                className="group relative overflow-hidden hover-shimmer-effect rounded-2xl border border-[#23384E] bg-gradient-to-br from-[#12344A]/90 to-[#071525] p-6 flex flex-col justify-between shadow-lg hover:-translate-y-1 hover:border-[#22D3EE]/55"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

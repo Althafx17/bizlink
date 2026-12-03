@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Plus, Minus, ArrowLeft, ArrowRight } from "lucide-react";
@@ -17,6 +17,9 @@ interface FaqItem {
   readonly answer: string;
 }
 
+const AUTO_ROTATE_INTERVAL_MS = 3200;
+const PROGRAMMATIC_SCROLL_FALLBACK_MS = 1500;
+
 export function ServicesIncludedSlider({
   subServices,
 }: {
@@ -25,22 +28,92 @@ export function ServicesIncludedSlider({
 }) {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const programmaticScrollTimerRef = useRef<number | null>(null);
+  const isProgrammaticScrollRef = useRef(false);
+  const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const scrollToCard = (idx: number) => {
-    const clamped = Math.max(0, Math.min(subServices.length - 1, idx));
-    setActiveIndex(clamped);
-    const container = scrollContainerRef.current;
-    const card = trackRef.current?.children[clamped] as HTMLElement | undefined;
-    if (container && card) {
-      container.scrollTo({
-        left: card.offsetLeft,
-        behavior: "smooth",
-      });
+  const total = subServices.length;
+
+  const clearProgrammaticLock = useCallback(() => {
+    isProgrammaticScrollRef.current = false;
+    if (programmaticScrollTimerRef.current) {
+      window.clearTimeout(programmaticScrollTimerRef.current);
+      programmaticScrollTimerRef.current = null;
     }
-  };
+  }, []);
+
+  const scrollToCard = useCallback(
+    (idx: number) => {
+      if (total === 0) return;
+      const wrapped = ((idx % total) + total) % total;
+      activeIndexRef.current = wrapped;
+      setActiveIndex(wrapped);
+
+      const container = scrollContainerRef.current;
+      const card = trackRef.current?.children[wrapped] as HTMLElement | undefined;
+      if (container && card) {
+        const maxScrollLeft = Math.max(0, container.scrollWidth - container.clientWidth);
+        const targetLeft = wrapped === 0 ? 0 : Math.min(maxScrollLeft, Math.max(0, card.offsetLeft));
+
+        if (Math.abs(container.scrollLeft - targetLeft) < 1) {
+          clearProgrammaticLock();
+          return;
+        }
+
+        clearProgrammaticLock();
+        isProgrammaticScrollRef.current = true;
+
+        container.scrollTo({
+          left: targetLeft,
+          behavior: "smooth",
+        });
+
+        programmaticScrollTimerRef.current = window.setTimeout(() => {
+          isProgrammaticScrollRef.current = false;
+          programmaticScrollTimerRef.current = null;
+        }, PROGRAMMATIC_SCROLL_FALLBACK_MS);
+      }
+    },
+    [clearProgrammaticLock, total]
+  );
+
+  // Release programmatic scroll lock as soon as smooth scrolling finishes
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const handleScrollEnd = () => {
+      clearProgrammaticLock();
+    };
+
+    container.addEventListener("scrollend", handleScrollEnd);
+    return () => {
+      container.removeEventListener("scrollend", handleScrollEnd);
+      clearProgrammaticLock();
+    };
+  }, [clearProgrammaticLock]);
+
+  // Automatic carousel rotation with wrap-around from last item back to first
+  useEffect(() => {
+    if (total <= 1 || isPaused) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      scrollToCard(activeIndexRef.current + 1);
+    }, AUTO_ROTATE_INTERVAL_MS);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [total, isPaused, scrollToCard]);
 
   const handleScroll = () => {
+    if (isProgrammaticScrollRef.current) return;
     const container = scrollContainerRef.current;
     const track = trackRef.current;
     if (!container || !track) return;
@@ -55,12 +128,23 @@ export function ServicesIncludedSlider({
         closestIdx = idx;
       }
     });
+    activeIndexRef.current = closestIdx;
     setActiveIndex(closestIdx);
   };
 
   return (
     <section
       aria-labelledby="services-included-heading"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={() => setIsPaused(false)}
+      onFocusCapture={(e) => {
+        if (e.target instanceof HTMLElement && e.target.matches(":focus-visible")) {
+          setIsPaused(true);
+        }
+      }}
+      onBlurCapture={() => setIsPaused(false)}
       className="py-14 sm:py-20 bg-gradient-to-b from-[#070B14] via-[#091526] to-[#070B14]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -100,23 +184,21 @@ export function ServicesIncludedSlider({
               ))}
             </div>
 
-            {/* Left / Right Carousel Arrow Controls */}
+            {/* Left / Right Wrap-Around Carousel Arrow Controls */}
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => scrollToCard(activeIndex - 1)}
-                disabled={activeIndex === 0}
+                onClick={() => scrollToCard(activeIndexRef.current - 1)}
                 aria-label="Previous service"
-                className="flex size-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/80 hover:bg-white/15 hover:text-white disabled:opacity-35 disabled:pointer-events-none transition-all cursor-pointer"
+                className="flex size-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/80 hover:bg-white/15 hover:text-white transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <ArrowLeft size={16} aria-hidden="true" />
               </button>
               <button
                 type="button"
-                onClick={() => scrollToCard(activeIndex + 1)}
-                disabled={activeIndex === subServices.length - 1}
+                onClick={() => scrollToCard(activeIndexRef.current + 1)}
                 aria-label="Next service"
-                className="flex size-10 items-center justify-center rounded-full bg-cyan-500 text-slate-950 hover:bg-cyan-400 disabled:opacity-35 disabled:pointer-events-none transition-all shadow-md shadow-cyan-500/25 cursor-pointer"
+                className="flex size-10 items-center justify-center rounded-full bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-all shadow-md shadow-cyan-500/25 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <ArrowRight size={16} aria-hidden="true" />
               </button>
@@ -128,6 +210,8 @@ export function ServicesIncludedSlider({
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
+          onWheel={clearProgrammaticLock}
+          onPointerDown={clearProgrammaticLock}
           className="overflow-x-auto snap-x snap-mandatory touch-pan-x pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
           <div ref={trackRef} className="relative flex gap-5 w-max">
@@ -135,10 +219,13 @@ export function ServicesIncludedSlider({
               <Link
                 key={sub.id}
                 href={`#${sub.id}`}
-                onMouseEnter={() => setActiveIndex(idx)}
+                onClick={() => {
+                  activeIndexRef.current = idx;
+                  setActiveIndex(idx);
+                }}
                 className={`group w-[270px] sm:w-[310px] shrink-0 snap-start rounded-2xl border overflow-hidden transition-all shadow-lg ${
                   idx === activeIndex
-                    ? "border-cyan-400/60 bg-[#0F1E36]"
+                    ? "border-cyan-400/70 bg-[#0F1E36] shadow-cyan-500/15"
                     : "border-white/10 bg-[#0F182A]/80 hover:border-cyan-400/40"
                 }`}
               >

@@ -24,8 +24,10 @@ import {
   Layers,
   Megaphone,
   MessageCircle,
+  Monitor,
   PenTool,
   Phone,
+  Plane,
   Share2,
   ShieldCheck,
   ShoppingBag,
@@ -49,6 +51,7 @@ import {
 } from "lucide-react";
 import { services, type ServiceDivision } from "@/content/services";
 import { company } from "@/content/company";
+import { siteUrl } from "@/lib/site";
 import { MobileBottomActionDock } from "@/components/shared/marketing-sections";
 import {
   ServicesIncludedSlider,
@@ -95,6 +98,16 @@ function getSubServiceIcon(id: string) {
     case "car-detailing-interior": return <Armchair className="size-5 text-cyan-400" />;
     case "onsite-auto-glass": return <MapPin className="size-5 text-cyan-400" />;
     case "auto-glass-repair": return <Shield className="size-5 text-cyan-400" />;
+    case "corporate-fleet-care": return <Car className="size-5 text-cyan-400" />;
+    case "qatar-tourist-visa-extension":
+    case "saudi-multiple-entry-visa":
+    case "saudi-visa-service":
+    case "hayya-visa-service":
+      return <Plane className="size-5 text-cyan-400" />;
+    case "ecommerce-trading-supply":
+      return <ShoppingCart className="size-5 text-cyan-400" />;
+    case "bizlink-computer-center":
+      return <Monitor className="size-5 text-cyan-400" />;
     default: return <Sparkles className="size-5 text-cyan-400" />;
   }
 }
@@ -110,16 +123,18 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const service = services.find((s) => s.id === slug);
   if (!service) return { title: "Service Not Found" };
 
+  const canonicalUrl = new URL(`/services/${service.id}`, siteUrl).href;
+
   return {
     title: `${service.title} in Qatar · BizLink`,
     description: `${service.tagline} ${service.brochureIntro.slice(0, 140)}...`,
     alternates: {
-      canonical: `https://bizlinkqatar.com/services/${service.id}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
       title: `${service.title} | BizLink Qatar`,
       description: service.tagline,
-      url: `https://bizlinkqatar.com/services/${service.id}`,
+      url: canonicalUrl,
       siteName: "BizLink Qatar",
       images: [
         {
@@ -150,8 +165,40 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     service.subServices.map((sub) => [sub.id, getSubServiceIcon(sub.id)])
   );
 
+  const divisionSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: service.brochureIntro,
+    serviceType: service.description,
+    url: new URL(`/services/${service.id}`, siteUrl).href,
+    provider: {
+      "@type": "LocalBusiness",
+      name: company.name,
+      telephone: "+97450091006",
+      email: company.email,
+    },
+    areaServed: "Qatar",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: service.title,
+      itemListElement: service.subServices.map((sub) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: sub.title,
+          description: sub.tagline,
+        },
+      })),
+    },
+  };
+
   return (
     <main id="main-content" className="min-h-screen bg-[#070B14] pb-24 md:pb-16 text-white selection:bg-cyan-500 selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(divisionSchema) }}
+      />
 
       {/* ═══════════════════════════════════════════════════════════════
           SECTION 01: HERO — Full-width image with H1 and CTA button
@@ -290,15 +337,18 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
                 {/* Tag row */}
                 <div className="flex flex-wrap gap-2">
-                  {service.items.slice(0, 4).map((item) => (
+                  {service.items.slice(0, 6).map((item) => (
                     <span key={item} className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-slate-300">
                       {item}
                     </span>
                   ))}
-                  {service.items.length > 4 && (
-                    <span className="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-[11px] font-bold text-cyan-300">
-                      +{service.items.length - 4} more
-                    </span>
+                  {service.items.length > 6 && (
+                    <a
+                      href="#sub-services"
+                      className="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-[11px] font-bold text-cyan-300 hover:bg-cyan-400/20 transition-colors"
+                    >
+                      +{service.items.length - 6} more below
+                    </a>
                   )}
                 </div>
               </div>
@@ -386,7 +436,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   className="group rounded-3xl border border-white/10 bg-[#0F182A]/80 p-6 sm:p-8 hover:border-cyan-400/40 transition-all shadow-lg backdrop-blur-md"
                 >
                   <div className="flex items-center justify-between gap-3 mb-5">
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <span className="flex size-10 items-center justify-center rounded-xl bg-cyan-400/15 border border-cyan-400/30 text-xs font-black text-cyan-300">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
@@ -395,8 +445,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                           {sub.badge}
                         </span>
                       )}
+                      {sub.categoryGroup && (
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-200 bg-cyan-500/10 border border-cyan-400/25 px-2.5 py-0.5 rounded-md">
+                          {sub.categoryGroup}
+                        </span>
+                      )}
                     </div>
-                    <span className="flex size-11 items-center justify-center rounded-xl bg-cyan-950/70 border border-cyan-400/30 text-cyan-300">
+                    <span className="flex size-11 items-center justify-center rounded-xl bg-cyan-950/70 border border-cyan-400/30 text-cyan-300 shrink-0">
                       {getSubServiceIcon(sub.id)}
                     </span>
                   </div>
@@ -412,10 +467,24 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     {sub.description}
                   </p>
 
+                  {/* Optional Key Highlights / Features */}
+                  {sub.highlights && sub.highlights.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {sub.highlights.map((highlight) => (
+                        <span
+                          key={highlight}
+                          className="inline-flex items-center rounded-full border border-cyan-400/25 bg-cyan-950/40 px-3 py-1 text-[11px] font-semibold text-cyan-200"
+                        >
+                          {highlight}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   {/* Deliverables */}
                   <div className="mt-5 pt-4 border-t border-white/10 space-y-2.5">
                     <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 block mb-2">
-                      Key Deliverables:
+                      Key Deliverables &amp; Scope:
                     </span>
                     {sub.deliverables.map((item, itemIdx) => (
                       <div key={itemIdx} className="flex items-start gap-2.5 text-xs text-slate-200">
@@ -424,6 +493,44 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                       </div>
                     ))}
                   </div>
+
+                  {/* Optional Required Documents & Process Steps */}
+                  {(sub.requiredDocuments?.length || sub.processSteps?.length) && (
+                    <div className="mt-5 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {sub.requiredDocuments && sub.requiredDocuments.length > 0 && (
+                        <div className="rounded-2xl border border-amber-400/20 bg-amber-500/5 p-3.5">
+                          <span className="text-[10px] font-black uppercase tracking-wider text-amber-300 block mb-2">
+                            Required Documents
+                          </span>
+                          <ul className="space-y-1.5 text-xs text-slate-200">
+                            {sub.requiredDocuments.map((doc) => (
+                              <li key={doc} className="flex items-start gap-2">
+                                <FileText size={13} className="text-amber-300 shrink-0 mt-0.5" aria-hidden="true" />
+                                <span>{doc}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {sub.processSteps && sub.processSteps.length > 0 && (
+                        <div className="rounded-2xl border border-cyan-400/20 bg-cyan-500/5 p-3.5">
+                          <span className="text-[10px] font-black uppercase tracking-wider text-cyan-300 block mb-2">
+                            Processing Steps
+                          </span>
+                          <ol className="space-y-1.5 text-xs text-slate-200">
+                            {sub.processSteps.map((stepText, stepIdx) => (
+                              <li key={stepText} className="flex items-start gap-2">
+                                <span className="font-mono text-[10px] font-bold text-cyan-400 mt-0.5 shrink-0">
+                                  {stepIdx + 1}.
+                                </span>
+                                <span>{stepText}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {/* Footer */}
                   <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">

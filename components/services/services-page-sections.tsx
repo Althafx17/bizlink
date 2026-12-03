@@ -27,9 +27,10 @@ import {
   Wrench,
 } from "lucide-react";
 import { services, type ServiceDivision } from "@/content/services";
-import { company, branches, sisterConcerns } from "@/content/company";
+import { company, branches, featuredHighlights, sisterConcerns } from "@/content/company";
 import {
   divisionDetailProfiles,
+  totalCatalogServiceCount,
   verifiedIndustries,
   workflowSteps,
 } from "@/content/services-directory";
@@ -207,6 +208,63 @@ export function ServicesHeroSection() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 1B: FEATURED & HIGHLIGHTED SOLUTIONS STRIP
+   ═══════════════════════════════════════════════════════════════════════════ */
+export function FeaturedOfferingsSection() {
+  return (
+    <section
+      aria-labelledby="featured-highlights-heading"
+      className="py-12 sm:py-16 bg-[#070E1A] border-b border-white/10"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-cyan-400">
+              High-Demand Solutions
+            </p>
+            <h2
+              id="featured-highlights-heading"
+              className="mt-2 text-xl sm:text-3xl font-black text-white tracking-tight"
+            >
+              Featured Corporate, Visa &amp; Mobile Services
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-300 max-w-md">
+            Direct assistance across WPS &amp; Payroll, personal &amp; corporate bank account opening, Qatar/Saudi/Hayya visas, and doorstep automotive care.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {featuredHighlights.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0B1528]/90 p-5 hover:border-cyan-400/50 hover:bg-[#0F1E36] transition-all"
+            >
+              <div>
+                <span className="inline-block text-[10px] font-black uppercase tracking-widest text-cyan-300 bg-cyan-400/10 border border-cyan-400/25 rounded-md px-2.5 py-0.5">
+                  {item.eyebrow}
+                </span>
+                <h3 className="mt-3 text-base font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs text-slate-300 leading-relaxed">
+                  {item.summary}
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-cyan-300">
+                <span>View Details &amp; Documents</span>
+                <ArrowRight size={14} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    SECTION 2: FIVE CORE BUSINESS DIVISIONS
    ═══════════════════════════════════════════════════════════════════════════ */
 export function DivisionsOverviewSection() {
@@ -263,7 +321,8 @@ export function DivisionsOverviewSection() {
         <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((division, idx) => {
             const theme = divisionColorThemes[idx % divisionColorThemes.length];
-            const exampleServices = division.items.slice(0, 3);
+            const exampleServices = division.items.slice(0, 4);
+            const remainingCount = Math.max(0, division.items.length - exampleServices.length);
             return (
               <article
                 key={division.id}
@@ -315,6 +374,11 @@ export function DivisionsOverviewSection() {
                         </li>
                       ))}
                     </ul>
+                    {remainingCount > 0 && (
+                      <p className="mt-2.5 text-[11px] font-semibold text-cyan-300">
+                        +{remainingCount} more capabilities on division page
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -583,15 +647,15 @@ export function WhyChooseBizLinkSection() {
     },
     {
       icon: Briefcase,
-      title: "32 Integrated Service Capabilities",
+      title: `${totalCatalogServiceCount} Integrated Service Capabilities`,
       description:
-        "Eliminate fragmented third-party coordination by engaging one commercial entity for licensing, staffing support, marketing, maintenance, and logistics.",
+        "Eliminate fragmented third-party coordination by engaging one commercial entity for licensing, visas, WPS payroll, bank account aid, marketing, maintenance, and logistics.",
     },
     {
       icon: MapPin,
       title: "Two Dedicated Service Offices in Doha",
       description:
-        "Accessible local teams at our Corporate Head Office in Souq Naif, Ain Khalid (Building #43) and our Typing & PRO Desk in Bin Mahmoud (Building #28).",
+        "Accessible local teams at our Corporate Head Office in Souq Naif, Ain Khalid (Building #43) and our Typing & PRO Desk at Building # 28, Unit # 7, Al Jazeera Street, Main Road, Bin Mahmoud.",
     },
   ];
 

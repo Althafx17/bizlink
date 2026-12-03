@@ -5,6 +5,10 @@ export interface SubService {
   image: string;
   description: string;
   deliverables: string[];
+  requiredDocuments?: string[];
+  highlights?: string[];
+  processSteps?: string[];
+  categoryGroup?: string;
   compliance?: string;
   badge?: string;
 }
@@ -53,20 +57,23 @@ export const services: readonly ServiceDivision[] = [
     iconName: "building",
     brochurePage: "www.bizlinkqatar.com 03",
     brochureIntro:
-      "Starting and managing a business in Qatar requires the right guidance, documentation and professional support. BizLink provides comprehensive business and corporate services to help entrepreneurs, investors and companies establish and manage their operations efficiently. From company formation to government documentation, our team provides practical assistance throughout the business journey.",
+      "Starting and managing a business or travel residency workflow in Qatar requires the right guidance, documentation and professional support. BizLink provides comprehensive business, corporate, visa & travel, attestation, WPS & payroll, and banking assistance to help entrepreneurs, investors, families, and companies establish and manage their operations efficiently.",
     brochureCommitment:
-      "We simplify regulatory workflows and eliminate bureaucratic friction, giving founders and multinational enterprises complete confidence from incorporation through ongoing governance.",
+      "One Roof. Multiple Solutions. One Trusted Partner. We simplify regulatory, visa, attestation, and payroll workflows with fast, accurate, hassle-free support from incorporation through ongoing governance.",
     whatsappMessage:
       "Hello BizLink Qatar, I would like to consult with your Business & Corporate Services team regarding company formation and commercial licensing in Qatar.",
     items: [
       "Business Consulting & Company Formation",
       "CR, Licensing & Government Services",
       "Qatari Sponsor Arrangements",
-      "Typing, PRO & Documentation Services",
-      "Translation & Attestation",
-      "Bank Account & WPS Assistance",
+      "Typing, PRO & Documents Clearance Service",
+      "Translation & MOFA / Embassy Attestation (6 Countries)",
+      "WPS & Payroll Services + Bank Account Opening Aid",
       "Auditing & Bookkeeping",
       "E-Commerce & Online Business Setup",
+      "Qatar Tourist Visa — 1 Month Extension (30 More Days)",
+      "Saudi Arabia Multiple Entry & Visit/Business/Work Visas",
+      "Hayya Visa Service",
     ],
     subServices: [
       {
@@ -120,52 +127,92 @@ export const services: readonly ServiceDivision[] = [
       },
       {
         id: "typing-pro-services",
-        title: "Typing, PRO & Documentation Services",
-        tagline: "Government Liaison at Bin Mahmoud & Ain Khalid Desks",
+        title: "Typing, PRO & Documents Clearance Service",
+        tagline: "PRO, MOFA, Embassy & Government Clearance — Bin Mahmoud & Ain Khalid",
         image: "/images/services/bizlink professional.webp",
         description:
-          "Full-spectrum Public Relations Officer (PRO) operations handled by our licensed government liaison teams. Operating from our Ain Khalid Head Office and Bin Mahmoud Typing Centre, we process work residency permits, family visas, labour contract submissions on the Ministry of Labour portal, Hamad Health Cards, medical commission appointments, and CID fingerprinting clearances.",
+          "Full-spectrum Public Relations Officer (PRO) and documents clearance services handled by our licensed government liaison teams. Operating from our Ain Khalid Head Office and Bin Mahmoud Typing Centre (Building # 28, Unit # 7, Al Jazeera St), we deliver fast, accurate, and professional typing alongside PRO, MOFA, Embassy, and Government clearance for visas, labour contracts, medical commissions, and CID clearances.",
         deliverables: [
+          "Documents clearance service across PRO, MOFA, Embassy, and Qatari Ministries",
+          "Fast, accurate, professional Arabic & English legal and government typing",
           "Work Residence Permits (RP) issuance, transfer, and renewals",
           "Labour contract typing and submission via MADLSA portal",
           "Investor, executive, and dependent family visa processing",
-          "Medical commission appointments and CID biometric scheduling",
-          "Computer Card (Establishment Card) issuance and renewals",
+          "Medical commission appointments, CID biometric scheduling & Computer Card renewals",
+        ],
+        highlights: [
+          "PRO, MOFA, Embassy & Government clearance under one desk",
+          "Typing & PRO operations — Fast, Accurate, Professional",
+          "Direct service from Bin Mahmoud (Al Jazeera St) & Ain Khalid",
         ],
         compliance: "Ministry of Interior (MOI) & Ministry of Labour (MADLSA)",
         badge: "High Demand",
       },
       {
         id: "translation-attestation",
-        title: "Translation & Attestation",
-        tagline: "Ministry of Foreign Affairs & Consular Legalization",
+        title: "Typing, Translation & Embassy Attestation",
+        tagline: "Fast, Accurate Translation & MOFA / 6-Country Embassy Legalization",
         image: "/images/services/sub-services/translation-attestation.webp",
         description:
-          "Sworn, certified legal translations in Arabic, English, French, Hindi, and Urdu recognized by all Qatar ministries, courts, and embassies. We manage the complete attestation chain for foreign personal and corporate documents—including educational degrees, marriage certificates, board resolutions, certificates of incumbency, and powers of attorney.",
+          "Fast, accurate, and professional certified typing & sworn legal translations in Arabic, English, French, Hindi, and Urdu recognized by all Qatar ministries, courts, and embassies. We manage complete MOFA and Embassy attestation chains for personal and corporate documents from India, Nepal, Sri Lanka, Pakistan, the Philippines, and Bangladesh — covering educational degrees, marriage certificates, birth certificates, board resolutions, and powers of attorney.",
         deliverables: [
+          "Fast, accurate, professional bilingual certified court-grade typing & translation",
+          "Embassy & Consular Attestation: India, Nepal, Sri Lanka, Pakistan, Philippines & Bangladesh",
           "Ministry of Foreign Affairs (MOFA Qatar) attestation stamps",
-          "Bilingual certified court-grade legal translations",
-          "Embassies and consulates legalization in Doha",
           "Qatar Chamber of Commerce commercial document verification",
           "Apostille validation for Hague convention certificates",
         ],
-        compliance: "Recognized by Supreme Judiciary Council & Qatar Courts",
+        requiredDocuments: [
+          "Original Certificate / Document to be Attested or Translated",
+          "Passport Copy of the Document Holder",
+          "QID Copy (if resident in Qatar) or Authorization Note",
+        ],
+        highlights: [
+          "Typing & Translation — Fast, Accurate, Professional",
+          "Full MOFA & Embassy Attestation for India, Nepal, Sri Lanka, Pakistan, Philippines & Bangladesh",
+          "Court, Ministry & Chamber recognized legal seals",
+        ],
+        processSteps: [
+          "Document verification & source-country attestation check",
+          "Fast, accurate certified legal translation (Arabic / English / Multilingual)",
+          "Embassy & Consular stamp coordination (India, Nepal, Sri Lanka, Pakistan, Philippines, Bangladesh)",
+          "Qatar MOFA legalization & handover",
+        ],
+        compliance: "MOFA Qatar, Embassies & Supreme Judiciary Council Recognized",
       },
       {
         id: "bank-wps-assistance",
-        title: "Bank Account & WPS Assistance",
-        tagline: "Wage Protection System & Corporate Banking",
+        title: "WPS Payroll & Bank Account Opening Support",
+        tagline: "Outsourced WPS & Payroll + Personal & Corporate Banking Aid",
         image: "/images/services/service boss bizlink.webp",
         description:
-          "Direct assistance navigating Qatar's stringent corporate banking compliance. We compile and vet comprehensive Know-Your-Customer (KYC) dossiers for corporate account opening at premier institutions including QNB, Commercial Bank, and Doha Bank. Furthermore, we configure and maintain monthly Wage Protection System (WPS) compliance via validated Salary Information File (SIF) generation.",
+          "Two core financial & compliance pillars delivered end-to-end: (1) Fully managed and outsourced WPS (Wage Protection System) & payroll handling with validated monthly SIF file processing; and (2) Personal & corporate bank account opening aid, support, and assistance from initial KYC documentation through bank approval — fast, hassle-free, and reliable across leading Qatar banks (QNB, Commercial Bank, Doha Bank, QIB).",
         deliverables: [
-          "Corporate bank account dossier preparation and executive introductions",
-          "WPS system configuration and compliant SIF file generation",
-          "Monthly salary processing support to avert labour ministry blocks",
-          "Corporate debit/credit card and merchant account facilitation",
-          "Corporate escrow account advisory for specialized transactions",
+          "Fully managed and outsourced WPS & payroll handling (salary sheets, deductions, overtime & SIF generation)",
+          "Monthly WPS salary submission support to prevent MADLSA / Ministry labour blocks",
+          "Personal & corporate bank account opening aid from KYC documentation to final approval",
+          "Fast, hassle-free, reliable end-to-end banking facilitation with major Qatar banks",
+          "Corporate debit/credit card, merchant gateway & escrow facilitation",
+        ],
+        requiredDocuments: [
+          "Commercial Registration (CR), Trade License & Computer Card (Corporate Accounts / WPS)",
+          "Valid Passport & Qatar ID (QID) of Shareholders / Personal Applicant",
+          "Board Resolution / Authorized Signatory & Company Stamp (Corporate)",
+          "Salary Register & Employee QID/IBAN Details (for Outsourced WPS & Payroll)",
+        ],
+        highlights: [
+          "WPS & Payroll: Fully managed & outsourced handling",
+          "Bank Account Opening Aid: Personal & corporate documentation to approval",
+          "Fast, hassle-free, reliable banking & QCB/MADLSA compliance",
+        ],
+        processSteps: [
+          "Review applicant KYC profile (Personal or Corporate) or employee payroll register",
+          "Compile complete bank dossier / configure monthly WPS SIF file format",
+          "Coordinate bank officer submissions / monthly salary release monitoring",
+          "Confirmation of active bank account approval & error-free WPS settlement",
         ],
         compliance: "Qatar Central Bank (QCB) & Ministry of Labour WPS Mandate",
+        badge: "Featured",
       },
       {
         id: "auditing-bookkeeping",
@@ -198,6 +245,144 @@ export const services: readonly ServiceDivision[] = [
           "Integration documentation for courier logistics and fulfillment APIs",
         ],
         compliance: "Ministry of Commerce and Industry E-Commerce Mandate",
+      },
+      {
+        id: "qatar-tourist-visa-extension",
+        title: "Qatar Tourist Visa — 1 Month Extension (30 More Days)",
+        tagline: "30 More Days Extension · 24/7 Support & Full Assistance",
+        image: "/images/about/doha-corporate.webp",
+        categoryGroup: "Visa & Travel Services",
+        description:
+          "Fast, seamless 1-month (30 more days) extension handling for existing Qatar Tourist Visas so visitors and families can extend their stay legally without hassle. Backed by an easy, reliable process, full documentation support, and 24/7 customer service from our Doha desk.",
+        deliverables: [
+          "30-day Qatar Tourist Visa renewal & MOI system submission",
+          "Guarantor verification and documentation compliance check",
+          "Real-time approval status monitoring and official e-visa delivery",
+          "24/7 customer service support throughout validity",
+        ],
+        requiredDocuments: [
+          "Passport (Clear Valid Copy)",
+          "Photo (Recent Passport-Size Photograph)",
+          "QID (Guarantor Qatar ID Copy)",
+        ],
+        highlights: [
+          "Easy & fast process",
+          "Reliable & trusted handling",
+          "Full support & assistance",
+          "24/7 customer service",
+        ],
+        processSteps: [
+          "Send Passport copy, Photo & Guarantor QID via WhatsApp or Bin Mahmoud desk",
+          "Eligibility check and official MOI extension submission",
+          "Fee settlement and approval follow-up",
+          "Deliver approved 30-day extended Qatar Tourist Visa",
+        ],
+        compliance: "Ministry of Interior (MOI Qatar) Immigration Portal Compliant",
+        badge: "Visa · 30 Days",
+      },
+      {
+        id: "saudi-multiple-entry-visa",
+        title: "Saudi Arabia Multiple Entry Visa",
+        tagline: "Multiple Entries During Validity · Business, Work or Visit",
+        image: "/images/about/luxury_boardroom_skyline.webp",
+        categoryGroup: "Visa & Travel Services",
+        description:
+          "Convenient processing for Saudi Arabia Multiple Entry Visas enabling multiple cross-border trips throughout the visa validity period for business, work coordination, or family visits — handled through a fast, easy process with dedicated professional support.",
+        deliverables: [
+          "Multiple-entry Saudi visa eligibility & validity advisory",
+          "Purpose alignment covering Business, Work, or Visit travel",
+          "Complete application preparation, insurance & portal scheduling",
+          "Professional end-to-end documentation follow-up until issuance",
+        ],
+        requiredDocuments: [
+          "Valid Passport (Minimum 6 Months Validity)",
+          "Valid Qatar Residence ID (QID)",
+          "Recent Passport-Size Photograph (White Background)",
+          "Sponsor / Invitation or Travel Particulars",
+        ],
+        highlights: [
+          "Multiple entries allowed during validity",
+          "Supports business, work, or visit travel",
+          "Fast & easy process",
+          "Professional support",
+        ],
+        processSteps: [
+          "Confirm travel category (Business, Work, or Visit) & passport validity",
+          "Compile application forms, travel medical insurance & supporting letters",
+          "Schedule submission / online e-visa filing",
+          "Deliver approved Saudi Multiple Entry Visa",
+        ],
+        compliance: "Saudi Visa Portal & Cross-Border Travel Standards",
+        badge: "Multiple Entry",
+      },
+      {
+        id: "saudi-visa-service",
+        title: "Saudi Visa Service",
+        tagline: "Visit (Tourist / Family), Business & Work Visas · Fast & Hassle-Free",
+        image: "/images/services/brochure/business-corporate-main.webp",
+        categoryGroup: "Visa & Travel Services",
+        description:
+          "Comprehensive Saudi Arabia visa facilitation from Doha covering Visit Visas (Tourist / Family), Business Visas (Short & Long Term), and Work Visas (Employment). Our specialists manage end-to-end visa processing and documentation for a fast, reliable, and hassle-free turnaround.",
+        deliverables: [
+          "Saudi Visit Visa facilitation (Tourist & Family Visit)",
+          "Saudi Business Visa processing (Short & Long Term commercial trips)",
+          "Saudi Work Visa (Employment) documentation & stamping coordination",
+          "Complete attestation, translation & pre-submission verification",
+        ],
+        requiredDocuments: [
+          "Original Passport (6+ Months Validity) & Valid Qatar QID",
+          "Visa Invitation / Employment Contract / Family Relationship Proof",
+          "Attested Degree / Police Clearance / Medical Report (for Work Visa)",
+          "Recent White-Background Photographs",
+        ],
+        highlights: [
+          "Visit Visa (Tourist / Family)",
+          "Business Visa (Short & Long Term)",
+          "Work Visa (Employment)",
+          "Visa Processing & Documentation — Fast, Reliable, Hassle-Free",
+        ],
+        processSteps: [
+          "Assess visa track (Visit, Business Short/Long Term, or Work)",
+          "Verify Chamber/MOFA invitations, translations & attestations",
+          "Submit visa dossier & coordinate biometric / stamping schedule",
+          "Deliver stamped passport & verified travel documents",
+        ],
+        compliance: "End-to-End Documentation & Embassy Stamping Protocols",
+        badge: "Visa & Travel",
+      },
+      {
+        id: "hayya-visa-service",
+        title: "Hayya Visa Service",
+        tagline: "Fast Processing & Complete Hayya Documentation Support",
+        image: "/images/services/business and cooperate.webp",
+        categoryGroup: "Visa & Travel Services",
+        description:
+          "Dedicated Hayya entry permit application and documentation assistance in Qatar for guests, companions, and international visitors. We provide complete documentation support, accurate portal filing, and fast, hassle-free processing so every entry requirement is met first time.",
+        deliverables: [
+          "Eligibility check across Tourist, GCC Resident & Companion Hayya tiers",
+          "Complete documentation preparation, photo formatting & upload check",
+          "Portal submission tracking and correction handling",
+          "Fast, reliable Hayya approval delivery & entry readiness support",
+        ],
+        requiredDocuments: [
+          "Valid Passport (Minimum 6 Months Validity)",
+          "High-Resolution Passport Photograph",
+          "QID Copy / Host Invitation or Confirmed Accommodation Details",
+        ],
+        highlights: [
+          "Fast processing",
+          "Reliable service",
+          "Hassle-free process",
+          "Complete documentation support",
+        ],
+        processSteps: [
+          "Review applicant eligibility & host/companion details",
+          "Validate passport scans, photos & accommodation proof",
+          "Submit Hayya entry application and monitor approval",
+          "Issue approved Hayya entry permit copy",
+        ],
+        compliance: "Official Hayya Platform & MOI Qatar Entry Requirements",
+        badge: "Visa Service",
       },
     ],
     process: [
@@ -241,7 +426,17 @@ export const services: readonly ServiceDivision[] = [
       {
         question: "Where are BizLink's PRO and typing offices located?",
         answer:
-          "BizLink operates two strategic locations in Doha: our Corporate Head Office in Souq Naif, Ain Khalid (Office #164), and our dedicated Government Services & Typing Centre in Bin Mahmoud on Al Jazeera Street (Building #28).",
+          "BizLink operates two strategic locations in Doha: our Corporate Head Office in Souq Naif, Ain Khalid (Building #43, Zone #56, Street # 100), and our dedicated Government Services & Typing Centre at Building # 28, Unit # 7, Zone # 22, Street # 342, Al Jazeera Street, Main Road, Bin Mahmoud (Post Box # 13710).",
+      },
+      {
+        question: "What documents are required for the Qatar Tourist Visa 1-Month Extension (30 More Days)?",
+        answer:
+          "You only need three core documents: a clear copy of the visitor's Passport, a recent passport-size Photo, and the Guarantor's QID copy. BizLink provides an easy, fast, reliable process with full assistance and 24/7 customer service.",
+      },
+      {
+        question: "Which countries does BizLink support for Embassy & MOFA Attestation, and which Saudi & Hayya visas do you handle?",
+        answer:
+          "We handle MOFA and Embassy attestations for India, Nepal, Sri Lanka, Pakistan, the Philippines, and Bangladesh alongside fast, accurate translation. For travel, we process Saudi Arabia Multiple Entry Visas, Saudi Visit (Tourist/Family), Business (Short & Long Term), Work (Employment) visas, and Hayya Visa Services.",
       },
     ],
   },
@@ -439,8 +634,9 @@ export const services: readonly ServiceDivision[] = [
     items: [
       "General, Retail & Wholesale Trading",
       "Bulk Procurement & Cargo Services",
+      "E-Commerce Product Supply & Fulfillment",
       "Department Store & Lifestyle Products",
-      "Own Brand Perfumes & Fragrances",
+      "Own Brand Perfumes & Fragrances (Made-in-Qatar 6ml – 50ml)",
       "Vehicle Spare Parts",
       "Retail, Wholesale & Hypermarket Supply",
     ],
@@ -544,6 +740,23 @@ export const services: readonly ServiceDivision[] = [
         ],
         compliance: "Qatar Hypermarket Supplier Quality Standards",
       },
+      {
+        id: "ecommerce-trading-supply",
+        title: "E-Commerce Trading & Product Supply",
+        tagline: "B2B / B2C Online Marketplace Stocking & Fulfillment",
+        image: "/images/services/sub-services/ecommerce-setup.webp",
+        description:
+          "End-to-end product sourcing, catalog inventory, barcoded packaging, and wholesale drop-fulfillment supporting e-commerce stores and online retail brands in Qatar. Ideal for merchants scaling consumer lifestyle goods, fragrances, and fast-moving essentials online.",
+        deliverables: [
+          "Wholesale stock sourcing tailored for e-commerce merchants & marketplaces",
+          "SKU cataloging, bilingual labeling, and shelf-ready e-commerce packaging",
+          "Local Qatar warehousing & rapid Doha customer order fulfillment",
+          "Low-MOQ restocking cycles synced with online store velocity",
+          "Seamless coordination with BizLink Digital e-commerce platforms",
+        ],
+        compliance: "MOCI Commercial Supply & Qatar Consumer Protection Compliant",
+        badge: "Online Trade",
+      },
     ],
     process: [
       {
@@ -611,12 +824,13 @@ export const services: readonly ServiceDivision[] = [
       "Hello BizLink Qatar, I would like to inquire about Facility Management, commercial cleaning, MEP maintenance, or an Annual Maintenance Contract (AMC).",
     items: [
       "Facility & Hospitality Management",
-      "Cleaning & Pest Control Services",
+      "24/7 Doha Cleaning & Pest Control Services",
       "Gypsum Board & Glass Partition Works",
       "Electrical & Plumbing Maintenance Works",
       "Floor Tiling & Surface Restoration",
       "General Property Maintenance & Repairs",
       "Comprehensive Annual Maintenance Contracts (AMC)",
+      "Biz Link Computer Center",
     ],
     subServices: [
       {
@@ -638,11 +852,11 @@ export const services: readonly ServiceDivision[] = [
       },
       {
         id: "cleaning-pest-control",
-        title: "Cleaning & Pest Control Services",
-        tagline: "Hospital-Grade Sanitization & Pest Eradication",
+        title: "24/7 Doha Cleaning & Pest Control Services",
+        tagline: "24/7 Doha Hospital-Grade Sanitization & Pest Eradication",
         image: "/images/services/brochure/facility-pest-spray.webp",
         description:
-          "Professional commercial cleaning and integrated pest management (IPM) for corporate offices, banks, retail centers, restaurants, and residential villas. Our trained crews use non-toxic, eco-friendly chemicals and hospital-grade disinfection equipment to eliminate dust, pathogens, and pest infestations.",
+          "Round-the-clock 24/7 Doha commercial cleaning and integrated pest management (IPM) for corporate offices, banks, retail centers, restaurants, and residential villas. Our trained crews use non-toxic, eco-friendly chemicals and hospital-grade disinfection equipment to eliminate dust, pathogens, and pest infestations.",
         deliverables: [
           "Scheduled daily, weekly, or monthly office janitorial cleaning",
           "Post-construction and pre-occupancy intensive deep cleaning",
@@ -718,6 +932,28 @@ export const services: readonly ServiceDivision[] = [
         compliance: "24/7 Guaranteed Service Level Agreement (SLA)",
         badge: "Essential",
       },
+      {
+        id: "bizlink-computer-center",
+        title: "Biz Link Computer Center",
+        tagline: "Business Computing, Documentation Support & Facility IT Services",
+        image: "/images/services/bizlink digital service.webp",
+        description:
+          "Dedicated business computing, document digitization, software troubleshooting, workstation setup, printing, scanning, and day-to-day office IT support through Biz Link Computer Center. Serving individuals, corporate offices, and facilities across Bin Mahmoud and Ain Khalid with reliable technical assistance.",
+        deliverables: [
+          "Office computer setup, software configuration, and preventative IT maintenance",
+          "High-speed document typing, scanning, PDF conversion, and printing services",
+          "Corporate email, peripheral hardware, and local workplace network troubleshooting",
+          "E-government portal workstation assistance and digital form preparation",
+          "On-site facility workstation support and recurring office tech agreements",
+        ],
+        highlights: [
+          "Direct walk-in support at Doha service desk & on-site office dispatch",
+          "Complete hardware, software, typing & document digitization under one center",
+          "Reliable technical support for corporate & individual clients",
+        ],
+        compliance: "Workplace IT & Data Confidentiality Standards",
+        badge: "Computer Center",
+      },
     ],
     process: [
       {
@@ -784,20 +1020,21 @@ export const services: readonly ServiceDivision[] = [
     whatsappMessage:
       "Hello BizLink Qatar, I would like to book a Mobile Car Wash, Interior Detailing, or Auto Glass Service at my location.",
     items: [
-      "Mobile Car Wash & Detailing",
-      "Windshield Replacement",
+      "Pathas Car Wash (Mobile) — Any Where Any Time",
+      "Prime Glass — Mobile Windshield Replacement & Auto Glass",
       "Car Detailing & Interior Cleaning",
       "On-Site Auto Glass Services",
       "Auto Glass Inspection & Repair",
+      "Corporate Fleet Washing & Maintenance",
     ],
     subServices: [
       {
         id: "mobile-car-wash",
-        title: "Mobile Car Wash & Detailing",
-        tagline: "Doorstep Scratch-Free Wash Anywhere in Doha",
+        title: "Pathas Car Wash (Mobile) — Any Where Any Time",
+        tagline: "Any Where, Any Time · Doorstep Scratch-Free Wash Across Doha",
         image: "/images/services/automotive-wash.webp",
         description:
-          "On-demand mobile car wash service delivered directly to your villa, corporate office, or underground parking space. Our fully equipped mobile vans feature onboard deionized spot-free water tanks, silent generators, high-pressure foam cannons, and premium pH-balanced automotive shampoos that protect your paint against harsh desert dust.",
+          "On-demand Pathas Car Wash (Mobile) service delivered Any Where Any Time directly to your villa, corporate office, or underground parking space. Our fully equipped mobile vans feature onboard deionized spot-free water tanks, silent generators, high-pressure foam cannons, and premium pH-balanced automotive shampoos that protect your paint against harsh desert dust.",
         deliverables: [
           "Contactless snow foam pre-wash and two-bucket scratch-free hand wash",
           "Alloy wheel iron fallout removal, brake dust cleaning, and tire dressing",
@@ -805,16 +1042,21 @@ export const services: readonly ServiceDivision[] = [
           "Exterior glass clarity cleaning and streak-free mirror polishing",
           "Quick interior vacuuming, dashboard wipe-down, and luxury scenting",
         ],
+        highlights: [
+          "Pathas Car Wash (Mobile) — Any Where Any Time across Doha & Qatar",
+          "100% self-contained mobile vans with onboard water & silent power",
+          "Zero swirl marks using pH-balanced foam & deionized water",
+        ],
         compliance: "Eco-Friendly Biodegradable Cleaning Solutions",
-        badge: "Doorstep Service",
+        badge: "Pathas Mobile",
       },
       {
         id: "windshield-replacement",
-        title: "Windshield Replacement",
-        tagline: "Certified OEM-Grade Glass Installation",
+        title: "Prime Glass — Mobile Windshield Replacement",
+        tagline: "Certified OEM-Grade Mobile Auto Glass Installation Anywhere in Qatar",
         image: "/images/services/sub-services/windshield-replacement.webp",
         description:
-          "Complete glass replacement for cracked, shattered, or severely pitted front windshields, rear screens, door windows, and panoramic sunroofs. We install certified OEM-equivalent automotive glass utilizing rapid-cure urethane adhesives that meet strict international crash safety standards and ADAS safety camera calibration.",
+          "Complete Prime Glass mobile windshield replacement for cracked, shattered, or severely pitted front windshields, rear screens, door windows, and panoramic sunroofs. We install certified OEM-equivalent automotive glass utilizing rapid-cure urethane adhesives that meet strict international crash safety standards and ADAS safety camera calibration.",
         deliverables: [
           "Certified OEM-standard laminated safety glass for all makes and models",
           "Automotive-grade polyurethane adhesive with 1-hour safe drive-away time",
@@ -822,8 +1064,13 @@ export const services: readonly ServiceDivision[] = [
           "Complete glass cleanup and shattered fragment vacuuming",
           "Lifetime warranty against air whistles, water leaks, and adhesive failure",
         ],
-        compliance: "Federal Motor Vehicle Safety Standards (FMVSS 212/216)",
-        badge: "Certified Safety",
+        highlights: [
+          "Prime Glass certified mobile windshield replacement at home or office",
+          "60-minute safe drive-away polyurethane curing",
+          "Lifetime workmanship warranty against leaks & air whistles",
+        ],
+        compliance: "Prime Glass Certified · Federal Motor Vehicle Safety Standards (FMVSS 212/216)",
+        badge: "Prime Glass",
       },
       {
         id: "car-detailing-interior",
@@ -844,11 +1091,11 @@ export const services: readonly ServiceDivision[] = [
       },
       {
         id: "onsite-auto-glass",
-        title: "On-Site Auto Glass Services",
+        title: "Prime Glass — On-Site Auto Glass Services",
         tagline: "We Come to Your Home, Office, or Breakdown Location",
         image: "/images/services/sub service/AUTOMOBILE AND SERVICES.webp",
         description:
-          "Eliminate the danger of driving with impaired visibility or shattered glass. Our specialized auto glass mobile units travel directly to your location anywhere across Doha, Al Rayyan, Al Wakrah, and Lusail, completing mobile replacements and repairs with zero towing required.",
+          "Eliminate the danger of driving with impaired visibility or shattered glass. Our Prime Glass mobile auto glass units travel directly to your location anywhere across Doha, Al Rayyan, Al Wakrah, and Lusail, completing mobile replacements and repairs with zero towing required.",
         deliverables: [
           "Fully equipped mobile installation van dispatched to your coordinates",
           "On-site replacement in private garages, driveways, or commercial lots",

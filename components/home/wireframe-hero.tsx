@@ -238,7 +238,7 @@ export function WireframeHero() {
               transition={{ duration: 0.8, delay: 0.22 }}
               className="mt-5 text-base sm:text-xl lg:text-[clamp(0.95rem,1.15vw,1.1rem)] text-slate-300 font-normal leading-relaxed max-w-xl"
             >
-              From 100% foreign-owned corporate formation &amp; licensing to 24/7 facility engineering, global industrial trading, automotive care, and creative media production in Qatar.
+              From company formation, WPS &amp; payroll, bank account opening aid, and Qatar/Saudi/Hayya visa services to 24/7 facility care, global trading, mobile automotive, and digital creative solutions in Qatar.
             </motion.p>
 
             {/* Primary Action Buttons */}

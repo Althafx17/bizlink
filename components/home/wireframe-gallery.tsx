@@ -36,15 +36,16 @@ interface ServiceDivisionItem {
 const homeServices: ServiceDivisionItem[] = [
   {
     id: "01",
-    badge: "Corporate & PRO",
+    badge: "Corporate, PRO & Visas",
     title: "Business & Corporate Solutions",
     category: "Division 01",
     description:
-      "End-to-end company formation, 100% foreign ownership, commercial licensing, PRO operations, and regulatory compliance in Doha, Qatar.",
+      "Company formation, CR licensing, Qatari sponsorship, PRO/MOFA/Embassy attestation, outsourced WPS & payroll, personal & corporate bank opening aid, and Qatar, Saudi & Hayya visas.",
     points: [
-      "Company Formation & Commercial Registration (CR)",
-      "Corporate PRO & Government Relations (MOCI / MOI)",
-      "Embassy Attestation, Legal Typing & Translation",
+      "Company Formation, CR/Licensing & Qatari Sponsor Arrangements",
+      "PRO Documents Clearance, Typing & Translation + 6-Country Attestation",
+      "Outsourced WPS & Payroll + Personal/Corporate Bank Account Opening Aid",
+      "Visas: Qatar 1-Month Tourist Ext., Saudi Multi/Visit/Work & Hayya",
     ],
     ctaText: "View Details & Scope",
     ctaHref: "/services/business-corporate",
@@ -74,11 +75,12 @@ const homeServices: ServiceDivisionItem[] = [
     title: "International Trading & Supply Solutions",
     category: "Division 03",
     description:
-      "Cross-border wholesale distribution, industrial materials procurement, logistics optimization, and luxury perfumes across GCC corridors.",
+      "Cross-border wholesale & e-commerce supply, bulk procurement & cargo, vehicle spare parts, hypermarket distribution, and Made-in-Qatar perfumes (6ml – 50ml).",
     points: [
-      "General Trading, Retail & Commercial Distribution",
-      "Industrial Safety Supplies & Construction Hardware",
-      "Bulk International Procurement & Freight Logistics",
+      "E-Commerce Product Supply, General Trading & Hypermarket Distribution",
+      "Bulk Procurement, Overseas Cargo & Al Nadeeb Customs Clearance",
+      "Vehicle Spare Parts & Commercial Fleet Components",
+      "Made-in-Qatar Luxury Perfumes & Fragrances (6ml – 50ml)",
     ],
     ctaText: "View Details & Scope",
     ctaHref: "/services/trading-supply",
@@ -87,15 +89,15 @@ const homeServices: ServiceDivisionItem[] = [
   },
   {
     id: "04",
-    badge: "Facility Management",
+    badge: "Facility & Computer Center",
     title: "Facility Management & Maintenance",
     category: "Division 04",
     description:
-      "Comprehensive property care, 24/7 commercial cleaning, pest control, gypsum partitions, MEP repairs, and annual maintenance contracts.",
+      "Comprehensive property care, 24/7 Doha cleaning & pest control, gypsum, glass, electrical, plumbing, tiling, AMC contracts, and Biz Link Computer Center support.",
     points: [
-      "Commercial & Residential Deep Cleaning (24/7 Doha)",
-      "Pest Control, Disinfection & Sanitization Protocols",
-      "Gypsum Board Partitions, Glass Works & MEP Repairs",
+      "24/7 Doha Commercial Cleaning & Pest Control Services",
+      "Gypsum, Glass Partitions, Electrical, Plumbing, Tiles & AMC",
+      "Biz Link Computer Center — IT, Typing & Workstation Support",
     ],
     ctaText: "View Details & Scope",
     ctaHref: "/services/facility-maintenance",
@@ -104,15 +106,15 @@ const homeServices: ServiceDivisionItem[] = [
   },
   {
     id: "05",
-    badge: "Automotive Care",
+    badge: "Pathas Wash & Prime Glass",
     title: "Automotive & Mobile Car Care",
     category: "Division 05",
     description:
-      "Professional mobile car wash delivered to your doorstep, VIP detailing, ceramic paint protection, auto glass replacement, and corporate fleet care.",
+      "Pathas Car Wash (Mobile) — Any Where Any Time across Doha, VIP interior detailing, Prime Glass mobile windshield replacement & chip repair, and fleet care.",
     points: [
-      "Pathas Mobile Car Wash (Any Where, Any Time in Doha)",
-      "Interior Deep Cleaning, Detailing & Ceramic Coating",
-      "Prime Glass Mobile Windshield Repair & Replacement",
+      "Pathas Car Wash (Mobile) — Any Where Any Time in Doha",
+      "Prime Glass — Certified Mobile Windshield Replacement & Chip Repair",
+      "Interior Deep Cleaning, Detailing & Corporate Fleet Care",
     ],
     ctaText: "View Details & Scope",
     ctaHref: "/services/automotive",

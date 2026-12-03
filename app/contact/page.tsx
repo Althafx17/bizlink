@@ -7,7 +7,7 @@ import { WhyBizLink, MobileBottomActionDock } from "@/components/shared/marketin
 export const metadata = shareMetadata(
   "/contact",
   "Contact BizLink Qatar · Branches, Hotline & Advisory",
-  "Connect with BizLink Trading and Contracting Services W.L.L. in Doha, Qatar. Ain Khalid Head Office & Bin Mahmoud Typing Centre. Call +974 5009 1006 or email info@bizlinkqatar.com.",
+  "Connect with BizLink Trading and Contracting Services W.L.L. (CR No. 206520, P.O. Box 13710) in Doha, Qatar. Ain Khalid Head Office & Bin Mahmoud Typing Centre (Bldg # 28, Unit # 7, Al Jazeera St). Call +974 5009 1006, +974 7766 1037, +974 7008 1001 or email info@bizlinkqatar.com.",
 );
 
 export default function ContactPage() {

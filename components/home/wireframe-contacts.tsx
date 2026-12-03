@@ -6,7 +6,7 @@ import { branches, company } from "@/content/company";
 import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 
 export function WireframeContacts() {
-  const [activeBranchId, setActiveBranchId] = useState<string>("bin-mahmoud");
+  const [activeBranchId, setActiveBranchId] = useState<string>("typing-centre");
   const activeBranch = branches.find((b) => b.id === activeBranchId) ?? branches[0];
 
   return (
@@ -124,9 +124,10 @@ export function WireframeContacts() {
               <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-300 mt-0.5">
                 <Phone size={16} />
               </span>
-              <div className="text-xs text-slate-300">
-                <p className="font-bold text-white">+974 5009 1006 / +974 7766 1037</p>
-                <p className="text-[11px] text-slate-400">bizlink.qa@gmail.com</p>
+              <div className="text-xs text-slate-300 space-y-0.5">
+                <p className="font-bold text-white">+974 5009 1006 / +974 7766 1037 / +974 7008 1001</p>
+                <p className="text-[11px] text-slate-300">{company.email} · {company.supportEmail}</p>
+                <p className="text-[10px] text-cyan-300/90 font-semibold">{company.registration} · {company.postBox}</p>
               </div>
             </div>
 

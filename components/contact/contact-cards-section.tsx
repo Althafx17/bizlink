@@ -18,6 +18,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { company, branches } from "@/content/company";
+import { services } from "@/content/services";
+import { socialLinks } from "@/content/brand";
 import { sendEnquiry, type ActionState } from "@/app/contact/actions";
 
 export function ContactCardsSection() {
@@ -88,7 +90,7 @@ export function ContactCardsSection() {
                     </span>
                   </div>
 
-                  <div className="mt-4 space-y-2">
+                  <div className="mt-4 space-y-1.5">
                     <a
                       href="tel:+97450091006"
                       className="block text-base font-black text-white hover:text-cyan-300 transition-colors"
@@ -96,16 +98,22 @@ export function ContactCardsSection() {
                       +974 5009 1006
                     </a>
                     <a
-                      href="tel:+97444121001"
-                      className="block text-sm font-semibold text-slate-300 hover:text-white transition-colors"
-                    >
-                      +974 4412 1001 <span className="text-[11px] text-slate-400">(Landline)</span>
-                    </a>
-                    <a
                       href="tel:+97477661037"
                       className="block text-sm font-semibold text-slate-300 hover:text-white transition-colors"
                     >
-                      +974 7766 1037 <span className="text-[11px] text-slate-400">(Support)</span>
+                      +974 7766 1037 <span className="text-[11px] text-slate-400">(Sales &amp; Support)</span>
+                    </a>
+                    <a
+                      href="tel:+97470081001"
+                      className="block text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+                    >
+                      +974 7008 1001 <span className="text-[11px] text-slate-400">(Corporate Desk)</span>
+                    </a>
+                    <a
+                      href="tel:+97444121001"
+                      className="block text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+                    >
+                      +974 4412 1001 <span className="text-[11px] text-slate-500">(Landline)</span>
                     </a>
                     <a href={`mailto:${company.email}`} className="mt-2 inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-3 py-2 text-xs font-bold text-cyan-200 hover:bg-cyan-400/20 transition-all w-full">
                       <Mail size={15} />
@@ -160,12 +168,15 @@ export function ContactCardsSection() {
                   <div className="mt-4 space-y-2 text-xs leading-relaxed text-slate-200">
                     <div>
                       <p className="font-bold text-white">Head Office (Ain Khalid):</p>
-                      <p className="text-slate-300 text-[11px]">Building 43, Street 100, Souq Naif, East Industrial Rd</p>
+                      <p className="text-slate-300 text-[11px]">Building #43, Zone #56, Street # 100, Souq Naif, East Industrial Area Rd</p>
                     </div>
                     <div>
-                      <p className="font-bold text-white">Typing Centre (Bin Mahmoud):</p>
-                      <p className="text-slate-300 text-[11px]">Building 28, Street 342, Al Jazeera St</p>
+                      <p className="font-bold text-white">Typing &amp; PRO Centre (Bin Mahmoud):</p>
+                      <p className="text-slate-300 text-[11px]">Building # 28, Unit # 7, Zone # 22, Street # 342, Al Jazeera St, Main Road</p>
                     </div>
+                    <p className="text-[10px] font-bold text-cyan-300">
+                      {company.registration} · {company.postBox}
+                    </p>
                   </div>
                 </div>
 
@@ -212,7 +223,7 @@ export function ContactCardsSection() {
                     </span>
                   </div>
 
-                  <div className="mt-4 space-y-2">
+                  <div className="mt-4 space-y-1.5">
                     <a
                       href={`mailto:${company.email}`}
                       className="block text-sm font-bold text-white hover:text-cyan-300 transition-colors break-all"
@@ -220,8 +231,14 @@ export function ContactCardsSection() {
                       {company.email}
                     </a>
                     <a
+                      href={`mailto:${company.supportEmail}`}
+                      className="block text-xs font-semibold text-cyan-200 hover:text-white transition-colors break-all"
+                    >
+                      {company.supportEmail}
+                    </a>
+                    <a
                       href={`mailto:${company.secondaryEmail}`}
-                      className="block text-xs font-medium text-slate-300 hover:text-white transition-colors break-all"
+                      className="block text-xs font-medium text-slate-400 hover:text-white transition-colors break-all"
                     >
                       {company.secondaryEmail}
                     </a>
@@ -285,47 +302,23 @@ export function ContactCardsSection() {
                   </div>
                 </div>
 
-                <div className="relative z-10 mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-                  {/* Social Icons matching reference */}
-                  <div className="flex items-center gap-3 text-slate-300">
-                    <a
-                      href="https://facebook.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-cyan-400 transition-colors text-xs font-black"
-                      aria-label="Facebook"
-                    >
-                      f
-                    </a>
-                    <a
-                      href="https://x.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-cyan-400 transition-colors text-xs font-black"
-                      aria-label="X"
-                    >
-                      𝕏
-                    </a>
-                    <a
-                      href="https://linkedin.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-cyan-400 transition-colors text-xs font-black"
-                      aria-label="LinkedIn"
-                    >
-                      in
-                    </a>
-                    <a
-                      href="https://instagram.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-cyan-400 transition-colors text-xs font-black"
-                      aria-label="Instagram"
-                    >
-                      ig
-                    </a>
+                <div className="relative z-10 mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                  {/* Verified Social Links */}
+                  <div className="flex flex-wrap items-center gap-2.5 text-slate-300">
+                    {socialLinks.map((social) => (
+                      <a
+                        key={social.name}
+                        href={social.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="hover:text-cyan-400 transition-colors text-[11px] font-bold"
+                        aria-label={social.name}
+                      >
+                        {social.name}
+                      </a>
+                    ))}
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-400">@bizlinkqatar</span>
+                  <span className="text-[11px] font-semibold text-slate-400">@bizlink_servises_qa</span>
                 </div>
               </motion.div>
 
@@ -423,15 +416,20 @@ export function ContactCardsSection() {
                   <select
                     id="contact-subject"
                     name="subject"
-                    defaultValue="Business & Corporate Services"
+                    defaultValue="Business & Corporate Solutions"
                     className="w-full rounded-xl border border-white/15 bg-[#0F182A] px-4 py-3.5 text-sm text-white placeholder-slate-400 focus:border-cyan-400 focus:outline-none transition-all cursor-pointer"
                   >
-                    <option value="Business & Corporate Services">Business & Corporate Services (CR / PRO)</option>
-                    <option value="Facility Management & Engineering">Facility Management & 24/7 Engineering</option>
-                    <option value="Trading & Sourcing Solutions">Trading, Industrial & Procurement Supply</option>
-                    <option value="Automotive Detailing & Care">Mobile Automotive Care & Detailing</option>
-                    <option value="Digital Marketing & Creative">Digital Services, Web & Media Production</option>
-                    <option value="General Business Inquiry">General Commercial Consultation</option>
+                    <option value="General Business Inquiry">General Commercial Consultation (All Services)</option>
+                    {services.map((division) => (
+                      <optgroup key={division.id} label={`${division.number} · ${division.title}`}>
+                        <option value={division.title}>{division.title} — General Division Enquiry</option>
+                        {division.subServices.map((sub) => (
+                          <option key={sub.id} value={`${division.name}: ${sub.title}`}>
+                            {sub.title}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
                   </select>
                 </div>
 

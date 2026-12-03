@@ -1,7 +1,9 @@
 import { shareMetadata } from "@/lib/site";
+import { totalCatalogServiceCount } from "@/content/services-directory";
 import {
   ServicesHeroSection,
   DivisionsOverviewSection,
+  FeaturedOfferingsSection,
   WhyChooseBizLinkSection,
   HowWeWorkSection,
   IndustriesServedSection,
@@ -17,7 +19,7 @@ import { MobileBottomActionDock } from "@/components/shared/marketing-sections";
 export const metadata = shareMetadata(
   "/services",
   "Our Services & Business Directory - BizLink Qatar",
-  "Explore BizLink Qatar's 32 integrated services across Business & Corporate, Digital & Creative, Trading & Supply, Facility Management, and Automotive Care. Serving Qatar since 2010.",
+  `Explore BizLink Qatar's ${totalCatalogServiceCount} integrated services across 5 divisions — including Company Formation, WPS & Payroll, Bank Account Opening Support, Qatar/Saudi/Hayya Visas, Digital & Creative, Trading & Supply, Facility Management, Biz Link Computer Center, Pathas Car Wash & Prime Glass.`,
 );
 
 export default function ServicesPage() {
@@ -26,7 +28,10 @@ export default function ServicesPage() {
       {/* 1. Hero — Two-column business overview + 5-division architectural panel */}
       <ServicesHeroSection />
 
-      {/* 2. Five Core Business Divisions Overview */}
+      {/* 2. Featured Solutions Highlight Strip (WPS & Payroll, Bank Opening, Visas, Mobile Care) */}
+      <FeaturedOfferingsSection />
+
+      {/* 3. Five Core Business Divisions Overview */}
       <DivisionsOverviewSection />
 
       {/* 3. Complete Service Directory — Interactive Search & Division Filters */}

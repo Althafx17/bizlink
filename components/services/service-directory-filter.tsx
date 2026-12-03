@@ -28,6 +28,7 @@ interface FlattenedServiceItem {
   description: string;
   image: string;
   deliverables: string[];
+  searchableExtras: string[];
 }
 
 export function CompleteServiceDirectory() {
@@ -56,6 +57,11 @@ export function CompleteServiceDirectory() {
           description: sub.description,
           image: sub.image,
           deliverables: sub.deliverables,
+          searchableExtras: [
+            sub.categoryGroup ?? "",
+            ...(sub.highlights ?? []),
+            ...(sub.requiredDocuments ?? []),
+          ],
         }))
       ),
     []
@@ -73,7 +79,8 @@ export function CompleteServiceDirectory() {
         item.tagline.toLowerCase().includes(query) ||
         item.description.toLowerCase().includes(query) ||
         item.divisionName.toLowerCase().includes(query) ||
-        item.deliverables.some((d) => d.toLowerCase().includes(query))
+        item.deliverables.some((d) => d.toLowerCase().includes(query)) ||
+        item.searchableExtras.some((s) => s.toLowerCase().includes(query))
       );
     });
   }, [allServices, selectedCategory, searchQuery]);
@@ -124,7 +131,7 @@ export function CompleteServiceDirectory() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search services (e.g., Company Formation, SEO, Wholesale Cargo, AMC, Windshield)..."
+              placeholder="Search services (e.g., WPS Payroll, Bank Account, Tourist Visa, Saudi Visa, Hayya, Attestation, Spare Parts, Computer Center, Prime Glass)..."
               aria-label="Search BizLink services"
               className="w-full min-h-[48px] rounded-xl border border-white/15 bg-[#070B14] pl-11 pr-11 py-3 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
             />
@@ -164,7 +171,34 @@ export function CompleteServiceDirectory() {
                 </button>
               );
             })}
-          </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-white/10">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+                Quick Topics:
+              </span>
+              {[
+                { label: "WPS & Payroll", q: "WPS" },
+                { label: "Bank Account Aid", q: "Bank" },
+                { label: "Visa Services", q: "Visa" },
+                { label: "MOFA / Embassy (6 Countries)", q: "Nepal" },
+                { label: "Computer Center", q: "Computer Center" },
+                { label: "Pathas Car Wash", q: "Pathas" },
+                { label: "Prime Glass", q: "Prime Glass" },
+                { label: "Perfumes (6ml–50ml)", q: "6ml" },
+              ].map((topic) => (
+                <button
+                  key={topic.label}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("all");
+                    setSearchQuery(topic.q);
+                  }}
+                  className="inline-flex min-h-[34px] items-center rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold text-cyan-200 hover:bg-cyan-500/20 transition-colors cursor-pointer"
+                >
+                  {topic.label}
+                </button>
+              ))}
+            </div>
         </div>
 
         {/* Single Unified Services Grid */}

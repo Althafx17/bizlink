@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { branches, company } from "@/content/company";
+import { services } from "@/content/services";
 
 export const siteUrl = new URL(process.env.SITE_URL || "https://www.bizlinkqatar.com");
 
@@ -19,18 +20,68 @@ export const localBusiness = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "BizLink Trading and Contracting Services WLL",
+  slogan: company.subTagline,
+  identifier: company.registration,
   url: siteUrl.href,
   image: new URL("/images/doha-daytime.webp", siteUrl).href,
-  telephone: ["+97477661037", "+97450091006"],
+  telephone: ["+97477661037", "+97450091006", "+97470081001"],
   email: company.email,
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: "+97450091006",
+      contactType: "customer service",
+      email: company.email,
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: "+97477661037",
+      contactType: "sales",
+      email: company.supportEmail,
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: "+97470081001",
+      contactType: "corporate desk",
+    },
+  ],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Building 28, Unit 7, Zone 22, Street 342, Al Jazeera Street, Bin Mahmoud",
+    streetAddress: "Building # 28, Unit # 7, Zone # 22, Street # 342, Al Jazeera Street, Main Road, Bin Mahmoud",
     addressLocality: "Doha",
     addressCountry: "QA",
     postOfficeBoxNumber: "13710",
   },
+  location: [
+    {
+      "@type": "Place",
+      name: "BizLink Typing & PRO Centre — Bin Mahmoud",
+      address: "Building # 28, Unit # 7, Zone # 22, Street # 342, Al Jazeera Street, Main Road, Bin Mahmoud, Doha, Qatar",
+    },
+    {
+      "@type": "Place",
+      name: "BizLink Corporate Head Office — Ain Khalid",
+      address: "Building #43, Zone #56, Street # 100, Souq Naif, East Industrial Area Road, Ain Khalid, Doha, Qatar",
+    },
+  ],
   hasMap: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(branches[1].mapsQuery),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "BizLink Integrated Business Divisions & Services",
+    itemListElement: services.map((division) => ({
+      "@type": "OfferCatalog",
+      name: division.title,
+      url: new URL(`/services/${division.id}`, siteUrl).href,
+      itemListElement: division.subServices.map((sub) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: sub.title,
+          description: sub.tagline,
+        },
+      })),
+    })),
+  },
 };
 
 export const publicPaths = [

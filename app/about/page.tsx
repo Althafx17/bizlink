@@ -14,7 +14,7 @@ import { MobileBottomActionDock } from "@/components/shared/marketing-sections";
 export const metadata = shareMetadata(
   "/about",
   "Company Profile - BizLink Qatar",
-  "Official Company Profile of Biz Link Trading and Contracting Services WLL under Pathas Group of Companies. Our purpose, leadership, international corridors, and enterprise divisions in Qatar since 2010.",
+  "Official Company Profile of BizLink Trading and Contracting Services WLL (CR No. 206520, P.O. Box 13710) under Pathas Group of Companies. One Roof. Multiple Solutions. One Trusted Partner across corporate, visa, WPS payroll, trading, facility, automotive & digital services since 2010.",
 );
 
 export default function AboutPage() {

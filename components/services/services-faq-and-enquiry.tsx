@@ -175,10 +175,13 @@ export function ServicesEnquirySection() {
                 </span>
                 <div>
                   <span className="block text-xs font-bold text-slate-400">
-                    Doha Business Hotline
+                    Doha Business Hotlines
                   </span>
                   <span className="block text-sm font-bold text-white">
                     {company.phones[0].label}
+                  </span>
+                  <span className="block text-[11px] font-medium text-slate-300 mt-0.5">
+                    +974 7766 1037 · +974 7008 1001
                   </span>
                 </div>
               </a>
@@ -197,6 +200,9 @@ export function ServicesEnquirySection() {
                   <span className="block text-sm font-bold text-white">
                     {company.email}
                   </span>
+                  <span className="block text-[11px] font-medium text-slate-300 mt-0.5">
+                    {company.supportEmail}
+                  </span>
                 </div>
               </a>
             </div>
@@ -207,9 +213,38 @@ export function ServicesEnquirySection() {
             <h3 className="text-xl sm:text-2xl font-bold text-white mb-1">
               Discuss Your Requirements
             </h3>
-            <p className="text-xs sm:text-sm text-slate-400 mb-6">
+            <p className="text-xs sm:text-sm text-slate-400 mb-4">
               Complete the structured brief below so the appropriate BizLink division can respond with accurate details.
             </p>
+
+            {/* Quick-Pick Featured Service Shortcuts */}
+            <div className="mb-5 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+                Quick Select:
+              </span>
+              {[
+                { label: "WPS & Payroll", divisionId: "business-corporate", serviceTitle: "WPS Payroll & Bank Account Opening Support" },
+                { label: "Bank Account Aid", divisionId: "business-corporate", serviceTitle: "WPS Payroll & Bank Account Opening Support" },
+                { label: "Qatar Tourist 30-Day Ext.", divisionId: "business-corporate", serviceTitle: "Qatar Tourist Visa — 1 Month Extension (30 More Days)" },
+                { label: "Saudi Multiple Entry", divisionId: "business-corporate", serviceTitle: "Saudi Arabia Multiple Entry Visa" },
+                { label: "Saudi / Hayya Visa", divisionId: "business-corporate", serviceTitle: "Saudi Visa Service" },
+                { label: "Biz Link Computer Center", divisionId: "facility-maintenance", serviceTitle: "Biz Link Computer Center" },
+                { label: "Pathas Car Wash", divisionId: "automotive", serviceTitle: "Pathas Car Wash (Mobile) — Any Where Any Time" },
+                { label: "Prime Glass", divisionId: "automotive", serviceTitle: "Prime Glass — Mobile Windshield Replacement" },
+              ].map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => {
+                    setSelectedDivisionId(preset.divisionId);
+                    setSelectedServiceTitle(preset.serviceTitle);
+                  }}
+                  className="rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold text-cyan-200 hover:bg-cyan-500/20 transition-colors cursor-pointer"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
 
             <form action={formAction} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

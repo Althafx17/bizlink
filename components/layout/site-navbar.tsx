@@ -48,11 +48,23 @@ const navLinks: NavItem[] = [
   {
     label: "Services",
     href: "/services",
-    subLinks: uniqueServices.map((service) => ({
-      label: `${service.number} · ${service.name}`,
-      description: service.description,
-      href: `/services/${service.id}`,
-    })),
+    subLinks: [
+      ...uniqueServices.map((service) => ({
+        label: `${service.number} · ${service.name}`,
+        description: service.description,
+        href: `/services/${service.id}`,
+      })),
+      {
+        label: "Featured · WPS, Payroll & Bank Opening",
+        description: "Outsourced WPS payroll & personal/corporate banking aid",
+        href: "/services/business-corporate#bank-wps-assistance",
+      },
+      {
+        label: "Featured · Visa & Travel Services",
+        description: "Qatar 30-day extension, Saudi & Hayya visas",
+        href: "/services/business-corporate#qatar-tourist-visa-extension",
+      },
+    ],
   },
   {
     label: "Contact",
@@ -300,14 +312,28 @@ export function SiteNavbar() {
                 );
               })}
             </nav>
-            <div className="mt-3 pt-3 flex items-center justify-between px-1 border-t border-white/15">
-              <a
-                href="tel:+97450091006"
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-white/90 hover:text-cyan-300"
-              >
-                <Phone size={14} className="text-cyan-400" />
-                <span>+974 5009 1006</span>
-              </a>
+            <div className="mt-3 pt-3 flex flex-wrap items-center justify-between gap-2 px-1 border-t border-white/15">
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="tel:+97450091006"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold text-white/90 hover:text-cyan-300"
+                >
+                  <Phone size={14} className="text-cyan-400" />
+                  <span>+974 5009 1006</span>
+                </a>
+                <a
+                  href="tel:+97477661037"
+                  className="inline-flex min-h-[44px] items-center text-xs font-bold text-white/80 hover:text-cyan-300"
+                >
+                  +974 7766 1037
+                </a>
+                <a
+                  href="tel:+97470081001"
+                  className="inline-flex min-h-[44px] items-center text-xs font-bold text-white/80 hover:text-cyan-300"
+                >
+                  +974 7008 1001
+                </a>
+              </div>
               <span className="text-[11px] font-bold text-slate-300">
                 Doha, Qatar
               </span>

@@ -12,16 +12,16 @@ export const divisionDetailProfiles: Record<string, DivisionDetailProfile> = {
   "business-corporate": {
     divisionId: "business-corporate",
     whatItDoes:
-      "Handles company incorporation under Qatar Foreign Investment Law, statutory MOCI and Baladiya licensing, PRO clearance from Ain Khalid and Bin Mahmoud desks, attested translations, corporate banking and WPS files, and accounting governance.",
+      "Handles MOCI company incorporation under Qatar Foreign Investment Law, Qatari sponsorship arrangements, documents clearance (PRO, MOFA & Embassy attestation for India, Nepal, Sri Lanka, Pakistan, Philippines, and Bangladesh), fast typing & certified translation, outsourced WPS & payroll handling, personal & corporate bank account opening aid, auditing/bookkeeping, and complete Visa & Travel Services (Qatar 1-Month Tourist Extension, Saudi Multiple Entry/Visit/Business/Work & Hayya Visas).",
     targetCustomers: [
-      "Foreign investors & entrepreneurs setting up in Qatar",
-      "Growing SMEs requiring CR, Baladiya, and Civil Defense permits",
-      "Companies needing ongoing PRO, visa, WPS, and Dhareeba tax compliance",
+      "Foreign investors & entrepreneurs setting up 100% owned or sponsored firms in Qatar",
+      "Growing SMEs needing CR, Baladiya, QCDD, WPS payroll, auditing, and bank account opening assistance",
+      "Individuals and employers requiring MOFA/Embassy attestation, document clearance, and Qatar/Saudi/Hayya visa support",
     ],
     customerBenefits: [
-      "Single local partner covering licensing, PRO, banking, and audit coordination",
-      "Two accessible Doha service desks in Ain Khalid and Bin Mahmoud",
-      "Structured compliance aligned with MOCI, MOI, MADLSA, and GTA regulations",
+      "Single local partner covering licensing, PRO, 6-country attestation, banking aid, WPS payroll, and visas",
+      "Two accessible Doha service desks in Ain Khalid and Bin Mahmoud (Building # 28, Unit # 7, Al Jazeera St)",
+      "Fast, hassle-free end-to-end documentation support with 24/7 customer assistance",
     ],
     accentColor: "blue",
   },
@@ -44,7 +44,7 @@ export const divisionDetailProfiles: Record<string, DivisionDetailProfile> = {
   "trading-supply": {
     divisionId: "trading-supply",
     whatItDoes:
-      "Sources and supplies retail, wholesale, lifestyle, automotive spare parts, and locally crafted Qatar fragrance collections while coordinating bulk overseas procurement, sea/air freight, and Al Nadeeb customs clearance into Doha.",
+      "Sources and supplies retail, wholesale, e-commerce commercial merchandise, lifestyle products, vehicle spare parts, and locally crafted Made-in-Qatar fragrance collections (6ml – 50ml & 100ml) while coordinating bulk overseas procurement, sea/air freight, and Al Nadeeb customs clearance into Doha.",
     targetCustomers: [
       "Hypermarkets, department stores, and retail chains across Qatar",
       "Commercial fleet operators and maintenance workshops needing spare parts",
@@ -60,7 +60,7 @@ export const divisionDetailProfiles: Record<string, DivisionDetailProfile> = {
   "facility-maintenance": {
     divisionId: "facility-maintenance",
     whatItDoes:
-      "Delivers commercial and residential facility management, hospital-grade cleaning and Ministry-approved pest control, gypsum board and glass office partitions, Kahramaa-compliant electrical and plumbing works, surface polishing, and structured Annual Maintenance Contracts.",
+      "Delivers 24/7 Doha commercial and residential facility management, hospital-grade cleaning and Ministry-approved pest control, gypsum board and glass office partitions, Kahramaa-compliant electrical and plumbing works, tiling & surface polishing, Annual Maintenance Contracts (AMC), and Biz Link Computer Center support.",
     targetCustomers: [
       "Commercial office buildings, corporate towers, and hospitality venues",
       "Residential compounds, private villas, and facility operators",
@@ -76,7 +76,7 @@ export const divisionDetailProfiles: Record<string, DivisionDetailProfile> = {
   automotive: {
     divisionId: "automotive",
     whatItDoes:
-      "Provides self-contained mobile car wash and interior detailing vans delivered directly to homes and offices, Prime Glass optical resin windshield chip repair, OEM-grade windshield replacement, and scheduled corporate fleet care.",
+      "Provides Pathas Car Wash (Mobile) — Any Where Any Time self-contained doorstep washing and interior detailing vans, Prime Glass certified mobile windshield replacement and optical resin chip repair, and scheduled corporate fleet care.",
     targetCustomers: [
       "Private vehicle owners across Doha, Al Rayyan, Al Wakrah, and Lusail",
       "Corporate fleet managers, delivery operators, and rental agencies",
@@ -196,12 +196,12 @@ export const servicesPageFaqs = [
   {
     question: "Where does BizLink provide its services and where are your offices located?",
     answer:
-      "Our teams serve clients across Doha and municipalities throughout Qatar (including Al Rayyan, Al Wakrah, and Lusail). We operate a Corporate Head Office in Souq Naif, Ain Khalid (Building #43) and a Typing & PRO Centre in Bin Mahmoud, Al Jazeera Street (Building #28). Through Pathas Group of Companies, our trading network spans Qatar, India, UAE, and China.",
+      "Our teams serve clients across Doha and municipalities throughout Qatar (including Al Rayyan, Al Wakrah, and Lusail). We operate our Corporate Head Office in Souq Naif, Ain Khalid (Building #43) and our Typing & PRO Centre in Bin Mahmoud, Al Jazeera Street, Main Road (Building # 28, Unit # 7, Zone # 22, Street # 342, Post Box # 13710). Through Pathas Group of Companies, our trading network spans Qatar, India, UAE, and China.",
   },
   {
     question: "How do I request a quotation for a specific service or division?",
     answer:
-      "You can select your division and required service using the enquiry form at the bottom of this page, or contact our team directly on +974 5009 1006, via WhatsApp (+974 3000 3916), or by email at info@bizlinkqatar.com.",
+      "You can select your division and required service using the enquiry form at the bottom of this page, or contact our team directly on +974 5009 1006, +974 7766 1037, or +974 7008 1001, via WhatsApp (+974 3000 3916), or by email at info@bizlinkqatar.com / bizlink.qa@gmail.com.",
   },
   {
     question: "Can we engage BizLink for custom packages or services across multiple divisions?",

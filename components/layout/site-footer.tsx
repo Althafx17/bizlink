@@ -65,7 +65,7 @@ export function SiteFooter() {
             </Link>
 
             <p className="mt-4 text-xs sm:text-sm text-sky-100/80 leading-relaxed max-w-sm">
-              Integrated solutions under Pathas Group of Companies (Qatar, India, UAE, China). Serving Doha enterprises with corporate, trading, facility, automotive, and creative solutions.
+              {company.subTagline} Integrated solutions under Pathas Group of Companies (Qatar, India, UAE, China) serving Doha with corporate, visa, trading, facility, automotive, and creative services.
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-sky-200">
@@ -129,8 +129,15 @@ export function SiteFooter() {
               Doha Headquarters & Contact
             </h3>
             <ul className="mt-4 space-y-3 text-xs sm:text-sm">
-              <li className="flex items-center gap-2">
+              <li className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <Phone size={15} className="text-[#0088CE] shrink-0" aria-hidden="true" />
+                <a
+                  href="tel:+97477661037"
+                  className="text-sky-100/90 hover:text-white font-bold"
+                >
+                  +974 7766 1037
+                </a>
+                <span className="text-white/30">|</span>
                 <a
                   href="tel:+97450091006"
                   className="text-sky-100/90 hover:text-white font-bold"
@@ -139,14 +146,14 @@ export function SiteFooter() {
                 </a>
                 <span className="text-white/30">|</span>
                 <a
-                  href="tel:+97477661037"
+                  href="tel:+97470081001"
                   className="text-sky-100/90 hover:text-white font-bold"
                 >
-                  +974 7766 1037
+                  +974 7008 1001
                 </a>
               </li>
 
-              <li className="flex items-center gap-2">
+              <li className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <Mail size={15} className="text-[#0088CE] shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${company.email}`}
@@ -154,15 +161,22 @@ export function SiteFooter() {
                 >
                   {company.email}
                 </a>
+                <span className="text-white/30">|</span>
+                <a
+                  href={`mailto:${company.supportEmail}`}
+                  className="text-sky-100/85 hover:text-white font-medium"
+                >
+                  {company.supportEmail}
+                </a>
               </li>
 
               <li className="flex items-start gap-2 pt-1">
                 <MapPin size={15} className="text-[#0088CE] shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="text-xs text-sky-100/80 leading-relaxed">
-                  <p className="font-bold text-white">Head Office:</p>
-                  <p>Bldg #43, Zone #56, St #100, Souq Naif, Ain Khalid</p>
-                  <p className="font-bold text-white mt-1">Typing Centre:</p>
-                  <p>Bldg #28, Zone #22, St #342, Al Jazeera St, Bin Mahamoud</p>
+                  <p className="font-bold text-white">Head Office (Ain Khalid):</p>
+                  <p>Bldg #43, Zone #56, St #100, Souq Naif, Ain Khalid, Doha</p>
+                  <p className="font-bold text-white mt-1.5">Typing &amp; PRO Centre (Bin Mahmoud):</p>
+                  <p>Bldg # 28, Unit # 7, Zone # 22, St # 342, Al Jazeera St, Main Road, Bin Mahmoud (Post Box # 13710)</p>
                 </div>
               </li>
             </ul>

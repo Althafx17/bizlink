@@ -20,6 +20,7 @@ export const company = {
   aboutParagraph2:
     "Since 2010, we have been committed to simplifying business operations and delivering quality products and professional solutions to individuals and organizations.",
   email: "info@bizlinkqatar.com",
+  supportEmail: "bizlink.qa@gmail.com",
   secondaryEmail: "bizlink.qatar@gmail.com",
   website: "www.bizlinkqatar.com",
   whatsappLabel,
@@ -36,6 +37,41 @@ export const company = {
   ],
   socialUsername: "BizLink Services Qatar",
 } as const;
+
+export const featuredHighlights = [
+  {
+    id: "wps-payroll",
+    eyebrow: "Corporate Compliance",
+    title: "WPS & Payroll Services",
+    summary:
+      "Fully managed and outsourced Wage Protection System (WPS) & payroll handling, SIF file generation, and timely monthly salary compliance.",
+    href: "/services/business-corporate#bank-wps-assistance",
+  },
+  {
+    id: "bank-account-support",
+    eyebrow: "Banking Facilitation",
+    title: "Bank Account Opening Aid & Support",
+    summary:
+      "Personal & corporate account opening assistance from documentation to approval — fast, hassle-free, reliable end-to-end KYC guidance.",
+    href: "/services/business-corporate#bank-wps-assistance",
+  },
+  {
+    id: "visa-travel-services",
+    eyebrow: "Mobility & Entry Permits",
+    title: "Visa & Travel Services",
+    summary:
+      "Qatar Tourist Visa 1-Month Extension (30 more days), Saudi Multiple Entry & Visit/Business/Work Visas, and Hayya Visa documentation support.",
+    href: "/services/business-corporate#qatar-tourist-visa-extension",
+  },
+  {
+    id: "mobile-automotive",
+    eyebrow: "Doorstep Fleet & Care",
+    title: "Pathas Car Wash & Prime Glass",
+    summary:
+      "Pathas Mobile Car Wash (Any Where Any Time) alongside Prime Glass certified mobile windshield replacement across Doha.",
+    href: "/services/automotive#mobile-car-wash",
+  },
+] as const;
 
 export const principles = [
   {
@@ -164,17 +200,17 @@ export const branches = [
     title: "Typing Centre",
     role: "Government Documentation & PRO Center",
     lines: [
-      "Building # 28, Zone #22, Street # 342",
-      "Al Jazeera Street, Bin Mahamoud",
-      "Doha, Qatar (P.O. Box 13710)",
+      "Building # 28, Unit # 7, Zone # 22, Street # 342",
+      "Al Jazeera Street, Main Road, Bin Mahmoud",
+      "Doha, Qatar (Post Box # 13710)",
     ],
-    zone: "Zone #22, Street # 342",
-    building: "Building # 28, Al Jazeera Street",
+    zone: "Zone # 22, Street # 342",
+    building: "Building # 28, Unit # 7, Al Jazeera Street, Main Road",
     mapsQuery:
-      "Building 28, Street 342, Al Jazeera Street, Bin Mahamoud, Doha, Qatar",
+      "Building 28, Unit 7, Street 342, Al Jazeera Street, Main Road, Bin Mahmoud, Doha, Qatar",
     mapEmbedUrl:
       "https://www.openstreetmap.org/export/embed.html?bbox=51.4940%2C25.2760%2C51.5160%2C25.2910&layer=mapnik&marker=25.2835%2C51.5050",
     mapsDirectUrl:
-      "https://www.google.com/maps/search/?api=1&query=Building+28+Street+342+Al+Jazeera+Street+Bin+Mahamoud+Doha+Qatar",
+      "https://www.google.com/maps/search/?api=1&query=Building+28+Unit+7+Street+342+Al+Jazeera+Street+Bin+Mahmoud+Doha+Qatar",
   },
 ] as const;

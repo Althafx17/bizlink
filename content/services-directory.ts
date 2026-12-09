@@ -1,3 +1,4 @@
+import { company } from "@/content/company";
 import { services } from "@/content/services";
 
 export interface DivisionDetailProfile {
@@ -201,7 +202,7 @@ export const servicesPageFaqs = [
   {
     question: "How do I request a quotation for a specific service or division?",
     answer:
-      "You can select your division and required service using the enquiry form at the bottom of this page, or contact our team directly on +974 5009 1006, +974 7766 1037, or +974 7008 1001, via WhatsApp (+974 3000 3916), or by email at info@bizlinkqatar.com / bizlink.qa@gmail.com.",
+      `You can select your division and required service using the enquiry form at the bottom of this page, or contact our team directly on +974 5009 1006, +974 7766 1037, or +974 7008 1001, via WhatsApp (${company.whatsappLabel}), or by email at info@bizlinkqatar.com / bizlink.qa@gmail.com.`,
   },
   {
     question: "Can we engage BizLink for custom packages or services across multiple divisions?",

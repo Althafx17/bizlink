@@ -6,7 +6,7 @@ import { ExternalLink, MapPin, Navigation, Star } from "lucide-react";
 import { branches } from "@/content/company";
 
 export function ContactMapSection() {
-  const [activeBranchId, setActiveBranchId] = useState<string>("head-office");
+  const [activeBranchId, setActiveBranchId] = useState<string>("typing-centre");
   const currentBranch =
     branches.find((b) => b.id === activeBranchId) ?? branches[0];
 
@@ -77,7 +77,7 @@ export function ContactMapSection() {
                 </h4>
               </div>
               <a
-                href={currentBranch.mapsDirectUrl}
+                href={currentBranch.directionsUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 transition-colors"
@@ -93,6 +93,9 @@ export function ContactMapSection() {
                   {line}
                 </span>
               ))}
+              <span className="mt-1 inline-block font-mono text-[10px] font-semibold text-cyan-300">
+                GPS: {currentBranch.coordinates} ({currentBranch.dms})
+              </span>
             </address>
 
             <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
@@ -106,7 +109,7 @@ export function ContactMapSection() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-400 hover:underline"
               >
-                <span>Directions</span>
+                <span>Open in Maps</span>
                 <ExternalLink size={12} />
               </a>
             </div>

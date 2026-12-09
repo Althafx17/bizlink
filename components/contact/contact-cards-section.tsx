@@ -173,6 +173,7 @@ export function ContactCardsSection() {
                     <div>
                       <p className="font-bold text-white">Typing &amp; PRO Centre (Bin Mahmoud):</p>
                       <p className="text-slate-300 text-[11px]">Building # 28, Unit # 7, Zone # 22, Street # 342, Al Jazeera St, Main Road</p>
+                      <p className="font-mono text-[10px] text-cyan-300 mt-0.5">GPS: {branches[1].coordinates}</p>
                     </div>
                     <p className="text-[10px] font-bold text-cyan-300">
                       {company.registration} · {company.postBox}

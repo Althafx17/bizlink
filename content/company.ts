@@ -1,4 +1,4 @@
-const whatsappLabel = "+974 3000 3916";
+const whatsappLabel = "+974 5009 1006";
 const whatsappNumber = whatsappLabel.replace(/\D/g, "");
 
 export const company = {
@@ -189,11 +189,15 @@ export const branches = [
     ],
     zone: "Zone #56, Street # 100",
     building: "Building #43, Souq Naif",
+    coordinates: "25.2150, 51.4480",
+    dms: "25°12'54.0\"N 51°26'52.8\"E",
     mapsQuery: "Building 43, Street 100, Souq Naif, East Industrial Area Road, Ain Khalid, Doha, Qatar",
     mapEmbedUrl:
       "https://www.openstreetmap.org/export/embed.html?bbox=51.4340%2C25.2060%2C51.4620%2C25.2240&layer=mapnik&marker=25.2150%2C51.4480",
     mapsDirectUrl:
       "https://www.google.com/maps/search/?api=1&query=Building+43+Street+100+Souq+Naif+Ain+Khalid+Doha+Qatar",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Building+43+Street+100+Souq+Naif+East+Industrial+Area+Road+Ain+Khalid+Doha+Qatar",
   },
   {
     id: "typing-centre",
@@ -206,11 +210,14 @@ export const branches = [
     ],
     zone: "Zone # 22, Street # 342",
     building: "Building # 28, Unit # 7, Al Jazeera Street, Main Road",
-    mapsQuery:
-      "Building 28, Unit 7, Street 342, Al Jazeera Street, Main Road, Bin Mahmoud, Doha, Qatar",
+    coordinates: "25.284164, 51.513042",
+    dms: "25°17'03.0\"N 51°30'47.0\"E",
+    mapsQuery: "25.284164,51.513042",
     mapEmbedUrl:
-      "https://www.openstreetmap.org/export/embed.html?bbox=51.4940%2C25.2760%2C51.5160%2C25.2910&layer=mapnik&marker=25.2835%2C51.5050",
+      "https://www.openstreetmap.org/export/embed.html?bbox=51.506042%2C25.279664%2C51.520042%2C25.288664&layer=mapnik&marker=25.284164%2C51.513042",
     mapsDirectUrl:
-      "https://www.google.com/maps/search/?api=1&query=Building+28+Unit+7+Street+342+Al+Jazeera+Street+Bin+Mahmoud+Doha+Qatar",
+      "https://www.google.com/maps/search/?api=1&query=25.284164%2C51.513042",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=25.284164%2C51.513042",
   },
 ] as const;

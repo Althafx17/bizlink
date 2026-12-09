@@ -1052,7 +1052,7 @@ export function BranchCards() {
             {/* Direct Action Buttons */}
             <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-2.5">
               <a
-                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(activeBranch.mapsQuery)}`}
+                href={activeBranch.directionsUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0056B3] to-[#0088CE] px-4 py-2 text-xs font-bold text-white shadow-xs hover:from-[#004088] hover:to-[#0077D7] transition"
@@ -1074,6 +1074,7 @@ export function BranchCards() {
           {/* Right Map Embed */}
           <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#0F254B] shadow-xl lg:col-span-7 h-[340px] sm:h-[400px]">
             <iframe
+              key={activeBranch.id}
               title={`Map of ${activeBranch.title}`}
               src={activeBranch.mapEmbedUrl}
               className="h-full w-full border-0"

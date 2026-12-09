@@ -74,9 +74,10 @@ export function WireframeContacts() {
           className="relative rounded-3xl overflow-hidden border border-white/15 bg-[#0F182A] shadow-2xl min-h-[460px] flex flex-col lg:block"
         >
           
-          {/* Interactive Google Map Embed (Full Background on Desktop, Bottom on Mobile) */}
+          {/* Interactive Map Embed (Full Background on Desktop, Bottom on Mobile) */}
           <div className="order-2 lg:order-none lg:absolute lg:inset-0 w-full h-[320px] lg:h-full z-0">
             <iframe
+              key={activeBranch.id}
               title={`Map of ${activeBranch.title}`}
               src={activeBranch.mapEmbedUrl}
               className="w-full h-full border-0 filter grayscale-[20%] contrast-[1.1]"
@@ -105,6 +106,9 @@ export function WireframeContacts() {
                     {line}
                   </span>
                 ))}
+                <span className="mt-1 inline-block font-mono text-[10px] font-semibold text-cyan-300">
+                  GPS: {activeBranch.coordinates} ({activeBranch.dms})
+                </span>
               </div>
             </div>
 
@@ -134,9 +138,7 @@ export function WireframeContacts() {
             {/* Direct Action Buttons inside Card */}
             <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2.5">
               <a
-                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                  activeBranch.mapsQuery
-                )}`}
+                href={activeBranch.directionsUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0056B3] to-[#0088CE] px-4 py-2 text-xs font-bold text-white shadow-md hover:from-[#004088] hover:to-[#0077D7] transition-all"

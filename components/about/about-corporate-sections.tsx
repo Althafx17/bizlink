@@ -641,7 +641,7 @@ export function AboutWhyPartnerSection() {
    PHASE 11: VISIT OUR DOHA OFFICES (Tabs, Address, Directions & Map)
    ═══════════════════════════════════════════════════════════════════════════ */
 export function AboutOfficesSection() {
-  const [selectedBranchId, setSelectedBranchId] = useState<string>("head-office");
+  const [selectedBranchId, setSelectedBranchId] = useState<string>("typing-centre");
   const activeBranch =
     branches.find((b) => b.id === selectedBranchId) ?? branches[0];
 
@@ -719,6 +719,9 @@ export function AboutOfficesSection() {
                       {line}
                     </span>
                   ))}
+                  <span className="mt-1.5 inline-block font-mono text-[11px] font-semibold text-[#22D3EE]">
+                    GPS: {activeBranch.coordinates} ({activeBranch.dms})
+                  </span>
                 </address>
               </div>
 
@@ -738,9 +741,7 @@ export function AboutOfficesSection() {
 
             <div className="mt-6 pt-5 border-t border-[#23384E] flex flex-wrap gap-3">
               <a
-                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                  activeBranch.mapsQuery
-                )}`}
+                href={activeBranch.directionsUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#087FC9] hover:bg-[#0990E3] px-5 py-2.5 text-xs font-bold text-[#F8FAFC] transition-colors"
@@ -769,6 +770,7 @@ export function AboutOfficesSection() {
           {/* Interactive Map Embed */}
           <div className="lg:col-span-7 overflow-hidden rounded-xl border border-[#23384E] bg-[#0D2038] min-h-[340px] sm:min-h-[400px]">
             <iframe
+              key={activeBranch.id}
               title={`Map of ${activeBranch.title}`}
               src={activeBranch.mapEmbedUrl}
               className="h-full w-full min-h-[340px] sm:min-h-[400px] border-0"

@@ -57,6 +57,11 @@ export const localBusiness = {
       "@type": "Place",
       name: "BizLink Typing & PRO Centre — Bin Mahmoud",
       address: "Building # 28, Unit # 7, Zone # 22, Street # 342, Al Jazeera Street, Main Road, Bin Mahmoud, Doha, Qatar",
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 25.284164,
+        longitude: 51.513042,
+      },
     },
     {
       "@type": "Place",
@@ -64,7 +69,12 @@ export const localBusiness = {
       address: "Building #43, Zone #56, Street # 100, Souq Naif, East Industrial Area Road, Ain Khalid, Doha, Qatar",
     },
   ],
-  hasMap: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(branches[1].mapsQuery),
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 25.284164,
+    longitude: 51.513042,
+  },
+  hasMap: branches[1].mapsDirectUrl,
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "BizLink Integrated Business Divisions & Services",

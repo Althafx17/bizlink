@@ -257,7 +257,7 @@ export function WireframeHero() {
               </Link>
 
               <a
-                href={`${company.whatsappUrl}?text=Hello%20BizLink%20Qatar%2C%20I%20would%20like%20to%20inquire%20about%20your%20services.`}
+                href={company.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full sm:w-auto inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.07] px-5 py-2.5 text-sm font-bold text-white hover:bg-white/15 hover:border-cyan-400/40 backdrop-blur-md transition-all active:scale-[0.98] text-center"

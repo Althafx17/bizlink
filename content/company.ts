@@ -1,5 +1,26 @@
 const whatsappLabel = "+974 5009 1006";
 const whatsappNumber = whatsappLabel.replace(/\D/g, "");
+const whatsappBaseUrl = `https://wa.me/${whatsappNumber}`;
+
+export const defaultWhatsappMessage = [
+  "Hello Biz Link Qatar,",
+  "",
+  "I just visited your website and would like to know more about your services.",
+  "",
+  "Could you please share the details and assist me with my requirements?",
+  "",
+  "Thank you!",
+].join("\n");
+
+export function buildWhatsAppUrl(topicOrMessage?: string, replaceFullBody = false) {
+  if (!topicOrMessage?.trim()) {
+    return `${whatsappBaseUrl}?text=${encodeURIComponent(defaultWhatsappMessage)}`;
+  }
+  const body = replaceFullBody
+    ? topicOrMessage.trim()
+    : `${defaultWhatsappMessage}\n\nInquiry Topic: ${topicOrMessage.trim()}`;
+  return `${whatsappBaseUrl}?text=${encodeURIComponent(body)}`;
+}
 
 export const company = {
   name: "BIZLINK TRADING AND CONTRACTING SERVICES WLL.",
@@ -25,7 +46,10 @@ export const company = {
   website: "www.bizlinkqatar.com",
   whatsappLabel,
   whatsappNumber,
-  whatsappUrl: `https://wa.me/${whatsappNumber}`,
+  whatsappBaseUrl,
+  defaultWhatsappMessage,
+  whatsappQrImage: "/images/bizlink-whatsapp-qr.webp",
+  whatsappUrl: `${whatsappBaseUrl}?text=${encodeURIComponent(defaultWhatsappMessage)}`,
   landline: "+974 4412 1001",
   phones: [
     { label: "+974 5009 1006", href: "tel:+97450091006", primary: true, note: "Hotline" },

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { branches, company } from "@/content/company";
+import { WhatsAppQrCard } from "@/components/shared/whatsapp-qr-card";
 import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 
 export function WireframeContacts() {
@@ -148,7 +149,7 @@ export function WireframeContacts() {
               </a>
 
               <a
-                href={`${company.whatsappUrl}?text=Hello%20BizLink%2C%20I%20would%20like%20to%20visit%20your%20Doha%20office.`}
+                href={company.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/20 transition-all"
@@ -156,6 +157,10 @@ export function WireframeContacts() {
                 <MessageCircle size={15} className="text-[#25D366]" />
                 <span>WhatsApp</span>
               </a>
+            </div>
+
+            <div className="mt-4">
+              <WhatsAppQrCard variant="compact" />
             </div>
           </div>
 

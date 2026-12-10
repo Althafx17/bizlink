@@ -11,8 +11,9 @@ import {
   Send,
 } from "lucide-react";
 import { services } from "@/content/services";
-import { company } from "@/content/company";
+import { buildWhatsAppUrl, company } from "@/content/company";
 import { servicesPageFaqs } from "@/content/services-directory";
+import { WhatsAppQrCard } from "@/components/shared/whatsapp-qr-card";
 import { sendEnquiry, type ActionState } from "@/app/contact/actions";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -111,14 +112,18 @@ export function ServicesEnquirySection() {
     "w-full min-h-[46px] rounded-xl border border-white/15 bg-[#070B14] px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30";
 
   const prefilledWhatsappText = state?.submittedData
-    ? `Hello BizLink Qatar,\n\nName: ${state.submittedData.name}${
+    ? `${company.defaultWhatsappMessage}\n\nName: ${state.submittedData.name}${
         state.submittedData.companyName ? `\nCompany: ${state.submittedData.companyName}` : ""
       }\nEmail: ${state.submittedData.email}${
         state.submittedData.phone ? `\nPhone: ${state.submittedData.phone}` : ""
       }\nDivision: ${state.submittedData.division}\nService: ${
         state.submittedData.service || "General Division Enquiry"
       }\nRequirement: ${state.submittedData.message}`
-    : "Hello BizLink Qatar, I would like to discuss my business requirements and request a quotation.";
+    : company.defaultWhatsappMessage;
+
+  const whatsappConsultationHref = state?.submittedData
+    ? buildWhatsAppUrl(prefilledWhatsappText, true)
+    : company.whatsappUrl;
 
   return (
     <section
@@ -148,7 +153,7 @@ export function ServicesEnquirySection() {
             {/* Direct Contact Methods */}
             <div className="space-y-3 pt-2">
               <a
-                href={`${company.whatsappUrl}?text=${encodeURIComponent(prefilledWhatsappText)}`}
+                href={whatsappConsultationHref}
                 target="_blank"
                 rel="noreferrer"
                 className="flex min-h-[48px] items-center gap-3 rounded-2xl border border-white/10 bg-[#0B1528] p-4 hover:border-cyan-400/50 transition-colors"
@@ -165,6 +170,8 @@ export function ServicesEnquirySection() {
                   </span>
                 </div>
               </a>
+
+              <WhatsAppQrCard variant="compact" />
 
               <a
                 href={company.phones[0].href}
@@ -386,7 +393,7 @@ export function ServicesEnquirySection() {
                   {!state.delivered && (
                     <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
                       <a
-                        href={`${company.whatsappUrl}?text=${encodeURIComponent(prefilledWhatsappText)}`}
+                        href={whatsappConsultationHref}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2 text-xs font-bold text-slate-950 hover:brightness-105 transition-all"

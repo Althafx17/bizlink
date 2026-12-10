@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
-import { company } from "@/content/company";
+import { buildWhatsAppUrl } from "@/content/company";
 import type { SubService } from "@/content/services";
 
 interface SubServiceDetailCardProps {
@@ -76,7 +76,7 @@ export function SubServiceDetailCard({
           <span className="text-[11px] text-slate-400">Direct Delivery in Doha</span>
         )}
         <a
-          href={`${company.whatsappUrl}?text=${encodeURIComponent(`Hello BizLink Qatar, I am interested in your ${sub.title} under ${serviceTitle}.`)}`}
+          href={buildWhatsAppUrl(`${sub.title} (${serviceTitle})`)}
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-1 font-bold text-cyan-300 hover:text-white transition-colors w-fit"

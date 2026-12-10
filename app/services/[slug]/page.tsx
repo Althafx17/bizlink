@@ -50,9 +50,10 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { services, type ServiceDivision } from "@/content/services";
-import { company } from "@/content/company";
+import { buildWhatsAppUrl, company } from "@/content/company";
 import { siteUrl } from "@/lib/site";
 import { MobileBottomActionDock } from "@/components/shared/marketing-sections";
+import { WhatsAppQrCard } from "@/components/shared/whatsapp-qr-card";
 import {
   ServicesIncludedSlider,
   ProcessAccordionCard,
@@ -266,7 +267,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </p>
 
               <a
-                href={`${company.whatsappUrl}?text=${encodeURIComponent(service.whatsappMessage)}`}
+                href={buildWhatsAppUrl(service.title)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0056B3] via-[#0088CE] to-[#00B4FF] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all"
@@ -391,7 +392,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         title={service.name}
         image={service.brochureMainImage}
         process={service.process}
-        whatsappUrl={`${company.whatsappUrl}?text=${encodeURIComponent(service.whatsappMessage)}`}
+        whatsappUrl={buildWhatsAppUrl(service.title)}
       />
 
 
@@ -544,9 +545,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     )}
 
                     <a
-                      href={`${company.whatsappUrl}?text=${encodeURIComponent(
-                        `Hello BizLink Qatar, I am interested in your ${sub.title} under ${service.title}.`
-                      )}`}
+                      href={buildWhatsAppUrl(`${sub.title} (${service.title})`)}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 font-bold text-cyan-300 hover:text-white transition-colors w-fit"
@@ -587,7 +586,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href={`${company.whatsappUrl}?text=${encodeURIComponent(service.whatsappMessage)}`}
+                href={buildWhatsAppUrl(service.title)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0056B3] via-[#0088CE] to-[#00B4FF] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all"
@@ -611,6 +610,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <span>Request Quotation</span>
                 <ArrowRight size={14} />
               </Link>
+            </div>
+
+            <div className="pt-2 flex justify-center">
+              <WhatsAppQrCard variant="compact" className="w-full max-w-xs text-left" />
             </div>
           </div>
 

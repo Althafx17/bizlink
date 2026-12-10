@@ -37,6 +37,7 @@ import { company, branches, principles, values, reasons, sisterConcerns } from "
 import { services, type ServiceDivision } from "@/content/services";
 import { InteractiveServicesShowcase } from "@/components/services/interactive-services-showcase";
 import { MobileExpandableCards } from "@/components/shared/mobile-expandable-cards";
+import { WhatsAppQrCard } from "@/components/shared/whatsapp-qr-card";
 
 export { InteractiveServicesShowcase };
 
@@ -1142,6 +1143,10 @@ export function ContactBand({ social = false }: { social?: boolean }) {
               <Mail size={16} aria-hidden="true" />
               <span>info@bizlinkqatar.com</span>
             </a>
+          </div>
+
+          <div className="mt-6 flex justify-center">
+            <WhatsAppQrCard variant="compact" className="w-full max-w-xs" />
           </div>
 
           {/* 3-Column Directory Grid (Page 8 Specification) */}

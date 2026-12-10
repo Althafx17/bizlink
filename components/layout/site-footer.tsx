@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { company, branches } from "@/content/company";
 import { SocialLinks } from "@/components/layout/social-links";
+import { WhatsAppQrCard } from "@/components/shared/whatsapp-qr-card";
 
 export function SiteFooter() {
   return (
@@ -39,7 +40,7 @@ export function SiteFooter() {
 
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Col 1: Brand & Identity */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-3">
             <Link
               href="/"
               aria-label="BizLink Qatar Home - Trading & Contracting Services WLL"
@@ -82,7 +83,7 @@ export function SiteFooter() {
           </div>
 
           {/* Col 2: Navigation Links */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#0088CE]">
               Quick Navigation
             </h3>
@@ -180,6 +181,14 @@ export function SiteFooter() {
                 </div>
               </li>
             </ul>
+          </div>
+
+          {/* Col 4: WhatsApp Business QR Code */}
+          <div className="lg:col-span-3 flex flex-col">
+            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#0088CE] mb-4">
+              WhatsApp Direct
+            </h3>
+            <WhatsAppQrCard variant="footer" className="w-full sm:w-auto" />
           </div>
         </div>
 

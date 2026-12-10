@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { company } from "@/content/company";
+import { buildWhatsAppUrl, company } from "@/content/company";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -580,9 +580,7 @@ export function InteractiveServicesShowcase({ detailed = false }: { detailed?: b
                     </Link>
 
                     <a
-                      href={`${company.whatsappUrl}?text=${encodeURIComponent(
-                        `Hello BizLink Qatar, I am interested in ${activeSpotlight.title}`
-                      )}`}
+                      href={buildWhatsAppUrl(activeSpotlight.title)}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-md px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-white/20 transition-colors"
@@ -880,9 +878,7 @@ export function InteractiveServicesShowcase({ detailed = false }: { detailed?: b
                             </Link>
 
                             <a
-                              href={`${company.whatsappUrl}?text=${encodeURIComponent(
-                                service.whatsappMessage
-                              )}`}
+                              href={buildWhatsAppUrl(service.title)}
                               target="_blank"
                               rel="noreferrer"
                               aria-label={`WhatsApp for ${service.title}`}
@@ -987,9 +983,7 @@ export function InteractiveServicesShowcase({ detailed = false }: { detailed?: b
                           </Link>
 
                           <a
-                            href={`${company.whatsappUrl}?text=${encodeURIComponent(
-                              service.whatsappMessage
-                            )}`}
+                            href={buildWhatsAppUrl(service.title)}
                             target="_blank"
                             rel="noreferrer"
                             aria-label={`WhatsApp for ${service.title}`}

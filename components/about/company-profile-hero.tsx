@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowDown, Download, Globe2 } from "lucide-react";
-import { company } from "@/content/company";
+import { buildWhatsAppUrl, company } from "@/content/company";
 
 interface CompanyProfileHeroProps {
   imageSrc?: string;
@@ -53,9 +53,7 @@ export function CompanyProfileHero({
               </a>
 
               <a
-                href={`${company.whatsappUrl}?text=${encodeURIComponent(
-                  "Hello BizLink Qatar, please send me your Official Company Profile PDF."
-                )}`}
+                href={buildWhatsAppUrl("Official Company Profile PDF request")}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#23384E] bg-[#0D2038] hover:border-[#22D3EE]/50 px-6 py-3 text-sm font-bold uppercase tracking-wider text-[#F8FAFC] transition-colors"

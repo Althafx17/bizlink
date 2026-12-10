@@ -20,6 +20,7 @@ import {
 import { company, branches } from "@/content/company";
 import { services } from "@/content/services";
 import { socialLinks } from "@/content/brand";
+import { WhatsAppQrCard } from "@/components/shared/whatsapp-qr-card";
 import { sendEnquiry, type ActionState } from "@/app/contact/actions";
 
 export function ContactCardsSection() {
@@ -289,8 +290,8 @@ export function ContactCardsSection() {
                     </span>
                   </div>
 
-                  {/* WhatsApp Quick Connect */}
-                  <div className="mt-4">
+                  {/* WhatsApp Quick Connect & QR */}
+                  <div className="mt-4 space-y-3">
                     <a
                       href={company.whatsappUrl}
                       target="_blank"
@@ -300,6 +301,7 @@ export function ContactCardsSection() {
                       <MessageCircle size={15} />
                       <span>WhatsApp Direct Instant Chat</span>
                     </a>
+                    <WhatsAppQrCard variant="compact" />
                   </div>
                 </div>
 
